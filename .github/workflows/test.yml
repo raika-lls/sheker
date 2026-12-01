@@ -1,0 +1,33 @@
+name: Sheker quality checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Install test dependencies
+        run: pip install -r requirements.txt pytest==9.2.0 requests==2.34.2 bandit==1.9.4
+      - name: Integration, database and security tests
+        run: |
+          mkdir -p reports/ci
+          set -o pipefail
+          pytest -v --junitxml=reports/ci/pytest.xml | tee reports/ci/pytest.txt
+      - name: Static security analysis
+        if: always()
+        run: bandit app.py manage.py -f json -o reports/ci/bandit.json
+      - name: Retain actual results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sheker-quality-results
+          path: reports/ci/

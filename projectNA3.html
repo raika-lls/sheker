@@ -630,7 +630,8 @@
 
     function getSelectedCakeName() {
       const params = new URLSearchParams(window.location.search);
-      const cake = params.get('cake');
+      const cake = params.get('cake') || localStorage.getItem('selectedCakeCode') || 'bento';
+      localStorage.setItem('selectedCakeCode', cake);
 
       const cakeMap = {
         lambet: 'Торт «Ламбет»',
@@ -643,7 +644,9 @@
         benmaca: 'Макароны с Бенто'
       };
 
-      return cakeMap[cake] || 'Бенто торт';
+      const name = cakeMap[cake] || 'Бенто торт';
+      localStorage.setItem('selectedCakeName', name);
+      return name;
     }
 
     function cartCount() {
@@ -673,6 +676,7 @@
     }
 
     function renderOrderDetails() {
+      if (!orderDetails) return;
       const cart = getCart();
       const cakeName = getSelectedCakeName();
 
@@ -743,8 +747,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const cart = getCart();
-      selectedCakeText.textContent = getSelectedCakeName();
-      detailsCakeName.textContent = getSelectedCakeName();
+      if (selectedCakeText) selectedCakeText.textContent = getSelectedCakeName();
+      if (detailsCakeName) detailsCakeName.textContent = getSelectedCakeName();
 
       if (cart.length) {
         renderMiniCart(cart[cart.length - 1]);

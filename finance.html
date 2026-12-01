@@ -59,6 +59,8 @@
 <body>
 
   <h1>Финансовая информация</h1>
+  <p><a href="/">← На сайт</a> · <button id="adminLogout">Выйти</button></p>
+  <p>Учебный режим: сумма заказов не подтверждает банковское поступление. Показаны последние 200 заказов.</p>
 
   <div class="cards">
     <div class="card">
@@ -87,6 +89,7 @@
       <th>Размер</th>
       <th>Сумма</th>
       <th>Дата</th>
+      <th>Статус и действия</th>
     </tr>
 
     {% for order in orders %}
@@ -98,6 +101,12 @@
       <td>{{ order.size_cm }} см</td>
       <td>{{ order.total_price }} тг</td>
       <td>{{ order.created_at }}</td>
+      <td><select aria-label="Статус заказа {{ order.id }}" data-order="{{ order.id }}">
+        {% for value, label in [('new','Новый'),('preparing','Готовится'),('ready','Готов'),('cancelled','Отменён')] %}
+        <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select> <button data-save="{{ order.id }}">Сохранить</button>
+      <button data-delete="{{ order.id }}">Удалить</button></td>
     </tr>
     {% endfor %}
   </table>
@@ -121,5 +130,7 @@
     {% endfor %}
   </table>
 
+<script src="profile.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
