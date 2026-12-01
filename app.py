@@ -321,7 +321,7 @@ def create_app(config=None):
             if filling is None:
                 abort(404, description='Начинка не найдена')
             lines.append((filling_code, item['qty'], filling['price']))
-        total = sum(qty * price for _, qty, price in lines) + (501 if extras else 0)
+        total = sum(qty * price for _, qty, price in lines) + (500 if extras else 0)
         return (name, phone, code, size, int(extras), int(custom), comment, total), lines
 
     @app.post('/api/orders')
