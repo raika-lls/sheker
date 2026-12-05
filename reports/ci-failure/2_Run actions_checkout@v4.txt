@@ -1,0 +1,73 @@
+2026-12-01T15:54:16.1718693Z ##[group]Run actions/checkout@v4
+2026-12-01T15:54:16.1719881Z with:
+2026-12-01T15:54:16.1720592Z   repository: raika-lls/sheker
+2026-12-01T15:54:16.1727446Z   token: ***
+2026-12-01T15:54:16.1728172Z   ssh-strict: true
+2026-12-01T15:54:16.1728903Z   ssh-user: git
+2026-12-01T15:54:16.1729656Z   persist-credentials: true
+2026-12-01T15:54:16.1730447Z   clean: true
+2026-12-01T15:54:16.1731171Z   sparse-checkout-cone-mode: true
+2026-12-01T15:54:16.1732040Z   fetch-depth: 1
+2026-12-01T15:54:16.1732742Z   fetch-tags: false
+2026-12-01T15:54:16.1733493Z   show-progress: true
+2026-12-01T15:54:16.1734296Z   lfs: false
+2026-12-01T15:54:16.1734970Z   submodules: false
+2026-12-01T15:54:16.1735728Z   set-safe-directory: true
+2026-12-01T15:54:16.1736719Z   allow-unsafe-pr-checkout: false
+2026-12-01T15:54:16.1737798Z ##[endgroup]
+2026-12-01T15:54:20.2433098Z Syncing repository: raika-lls/sheker
+2026-12-01T15:54:20.2434493Z ##[group]Getting Git version info
+2026-12-01T15:54:20.2434939Z Working directory is '/home/runner/work/sheker/sheker'
+2026-12-01T15:54:20.2435609Z [command]/usr/bin/git version
+2026-12-01T15:54:20.2437950Z git version 2.56.1
+2026-12-01T15:54:20.2450272Z ##[endgroup]
+2026-12-01T15:54:20.2458972Z Temporarily overriding HOME='/home/runner/work/_temp/173dc5d5-9dca-4882-8e66-a43fa707d79d' before making global git config changes
+2026-12-01T15:54:20.2459739Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T15:54:20.2462859Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sheker/sheker
+2026-12-01T15:54:20.2573192Z Deleting the contents of '/home/runner/work/sheker/sheker'
+2026-12-01T15:54:20.2581096Z ##[group]Initializing the repository
+2026-12-01T15:54:20.2583984Z [command]/usr/bin/git init /home/runner/work/sheker/sheker
+2026-12-01T15:54:20.3443305Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T15:54:20.3444031Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T15:54:20.3444574Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T15:54:20.3444972Z hint: call:
+2026-12-01T15:54:20.3445214Z hint:
+2026-12-01T15:54:20.3445563Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T15:54:20.3445875Z hint:
+2026-12-01T15:54:20.3446206Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T15:54:20.3446871Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T15:54:20.3447248Z hint:
+2026-12-01T15:54:20.3447521Z hint: 	git branch -m <name>
+2026-12-01T15:54:20.3447793Z hint:
+2026-12-01T15:54:20.3448138Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T15:54:20.3476236Z Initialized empty Git repository in /home/runner/work/sheker/sheker/.git/
+2026-12-01T15:54:20.3482388Z [command]/usr/bin/git remote add origin https://github.com/raika-lls/sheker
+2026-12-01T15:54:20.3554768Z ##[endgroup]
+2026-12-01T15:54:20.3555272Z ##[group]Disabling automatic garbage collection
+2026-12-01T15:54:20.3557667Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T15:54:20.3577300Z ##[endgroup]
+2026-12-01T15:54:20.3577895Z ##[group]Setting up auth
+2026-12-01T15:54:20.3581525Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T15:54:20.3601628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T15:54:20.8029454Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T15:54:20.8056779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T15:54:20.8215753Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T15:54:20.8235667Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T15:54:20.8395614Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T15:54:20.8418354Z ##[endgroup]
+2026-12-01T15:54:20.8419058Z ##[group]Fetching the repository
+2026-12-01T15:54:20.8424311Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +82fe46bbc6ca2ae8337404fede4b517d92336794:refs/remotes/origin/codex/lab8
+2026-12-01T15:54:21.7283693Z From https://github.com/raika-lls/sheker
+2026-12-01T15:54:21.7284394Z  * [new ref]         82fe46bbc6ca2ae8337404fede4b517d92336794 -> origin/codex/lab8
+2026-12-01T15:54:21.7286252Z ##[endgroup]
+2026-12-01T15:54:21.7286989Z ##[group]Determining the checkout info
+2026-12-01T15:54:21.7288217Z ##[endgroup]
+2026-12-01T15:54:21.7291979Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T15:54:21.7357841Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T15:54:21.7367003Z ##[group]Checking out the ref
+2026-12-01T15:54:21.7370925Z [command]/usr/bin/git checkout --progress --force -B codex/lab8 refs/remotes/origin/codex/lab8
+2026-12-01T15:54:21.7577851Z Switched to a new branch 'codex/lab8'
+2026-12-01T15:54:21.7588096Z branch 'codex/lab8' set up to track 'origin/codex/lab8'.
+2026-12-01T15:54:21.7637899Z ##[endgroup]
+2026-12-01T15:54:21.7639439Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T15:54:21.7655492Z 82fe46bbc6ca2ae8337404fede4b517d92336794

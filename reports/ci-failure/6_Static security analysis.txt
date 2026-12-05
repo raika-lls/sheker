@@ -1,0 +1,16 @@
+2026-12-01T15:54:49.6666864Z ##[group]Run bandit app.py manage.py -f json -o reports/ci/bandit.json
+2026-12-01T15:54:49.6667428Z [36;1mbandit app.py manage.py -f json -o reports/ci/bandit.json[0m
+2026-12-01T15:54:49.6696837Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:54:49.6697110Z env:
+2026-12-01T15:54:49.6697377Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6697751Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:49.6698134Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6698453Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6698828Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6699159Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:49.6699464Z ##[endgroup]
+2026-12-01T15:54:49.7681086Z [main]	INFO	profile include tests: None
+2026-12-01T15:54:49.7681656Z [main]	INFO	profile exclude tests: None
+2026-12-01T15:54:49.7682042Z [main]	INFO	cli include tests: None
+2026-12-01T15:54:49.7682538Z [main]	INFO	cli exclude tests: None
+2026-12-01T15:54:49.8048602Z [json]	INFO	JSON output written to file: reports/ci/bandit.json

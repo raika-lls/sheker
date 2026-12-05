@@ -1,0 +1,223 @@
+[
+  {
+    "scenario": "GET catalog",
+    "expected": 200,
+    "actual": 200,
+    "response": [
+      {
+        "code": "oreo",
+        "description": null,
+        "id": 1,
+        "image": "oreo.jpeg",
+        "name": "Бенто-орео",
+        "price": 8900
+      },
+      {
+        "code": "cherry",
+        "description": null,
+        "id": 2,
+        "image": "cherry.jpeg",
+        "name": "Бенто-вишня-кокос",
+        "price": 9900
+      },
+      {
+        "code": "carrot",
+        "description": null,
+        "id": 3,
+        "image": "carrot.jpeg",
+        "name": "Бенто-морковь",
+        "price": 8900
+      },
+      {
+        "code": "sakura",
+        "description": null,
+        "id": 4,
+        "image": "sakura.jpeg",
+        "name": "Бенто-сакура",
+        "price": 8900
+      },
+      {
+        "code": "honey",
+        "description": null,
+        "id": 5,
+        "image": "honey.jpeg",
+        "name": "Бенто-медовик",
+        "price": 8900
+      },
+      {
+        "code": "strawberry",
+        "description": null,
+        "id": 6,
+        "image": "strawberry.jpeg",
+        "name": "Бенто-клубника с молоком",
+        "price": 8900
+      },
+      {
+        "code": "banoffee",
+        "description": null,
+        "id": 7,
+        "image": "banoffee.jpeg",
+        "name": "Бенто-баноффи",
+        "price": 9900
+      },
+      {
+        "code": "genn",
+        "description": null,
+        "id": 8,
+        "image": "genn.jpeg",
+        "name": "Бенто-ген пати",
+        "price": 8900
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "Unauthorized protected API",
+    "expected": 401,
+    "actual": 401,
+    "response": {
+      "error": "Войдите в аккаунт"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "Empty password",
+    "expected": 400,
+    "actual": 400,
+    "response": {
+      "error": "Пароль: от 10 до 128 символов, буквы и цифры"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "Wrong login",
+    "expected": 401,
+    "actual": 401,
+    "response": {
+      "error": "Неверная почта или пароль"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "POST order",
+    "expected": 201,
+    "actual": 201,
+    "response": {
+      "order_id": 1,
+      "success": true,
+      "total_price": 8900
+    },
+    "passed": true
+  },
+  {
+    "scenario": "GET saved order",
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "cake_code": "bento",
+      "candles_postcard": 0,
+      "comment": "",
+      "created_at": "2026-12-01 15:49:24",
+      "custom_design": 0,
+      "customer_name": "Synthetic Buyer",
+      "id": 1,
+      "items": [
+        {
+          "filling_code": "oreo",
+          "id": 1,
+          "order_id": 1,
+          "price": 8900,
+          "qty": 1
+        }
+      ],
+      "payment_method": null,
+      "phone": "+70000000005",
+      "request_key": null,
+      "size_cm": 10,
+      "status": "new",
+      "total_price": 8900,
+      "user_id": 1
+    },
+    "passed": true
+  },
+  {
+    "scenario": "Empty object",
+    "expected": 400,
+    "actual": 400,
+    "response": {
+      "error": "Проверьте поле customer_name"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "Malformed JSON",
+    "expected": 400,
+    "actual": 400,
+    "response": {
+      "error": "Некорректный JSON"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "Missing resource ID",
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "error": "Заказ не найден"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "User attempts admin action",
+    "expected": 403,
+    "actual": 403,
+    "response": {
+      "error": "Доступ только для администратора"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "CSRF missing",
+    "expected": 403,
+    "actual": 403,
+    "response": {
+      "error": "Обновите страницу и повторите запрос"
+    },
+    "passed": true
+  },
+  {
+    "scenario": "Database download blocked",
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "error": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."
+    },
+    "passed": true
+  },
+  {
+    "scenario": "PUT order as admin",
+    "expected": 200,
+    "actual": 200,
+    "response": {
+      "status": "ready",
+      "success": true
+    },
+    "passed": true
+  },
+  {
+    "scenario": "DELETE order as admin",
+    "expected": 204,
+    "actual": 204,
+    "response": null,
+    "passed": true
+  },
+  {
+    "scenario": "Read deleted order",
+    "expected": 404,
+    "actual": 404,
+    "response": {
+      "error": "Заказ не найден"
+    },
+    "passed": true
+  }
+]
