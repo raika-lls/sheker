@@ -8,4 +8,5 @@ instance/
 .env
 reports/private/
 reports/load-work/
+report_render/
 node_modules/
