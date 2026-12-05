@@ -1,0 +1,30 @@
+2026-12-01T15:54:49.8371845Z ##[group]Run actions/upload-artifact@v4
+2026-12-01T15:54:49.8372270Z with:
+2026-12-01T15:54:49.8372555Z   name: sheker-quality-results
+2026-12-01T15:54:49.8372892Z   path: reports/ci/
+2026-12-01T15:54:49.8373234Z   if-no-files-found: warn
+2026-12-01T15:54:49.8373530Z   compression-level: 6
+2026-12-01T15:54:49.8373840Z   overwrite: false
+2026-12-01T15:54:49.8374111Z   include-hidden-files: false
+2026-12-01T15:54:49.8374419Z env:
+2026-12-01T15:54:49.8374776Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8375278Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:49.8376090Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8376942Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8377434Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8377901Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:49.8378283Z ##[endgroup]
+2026-12-01T15:54:49.9525150Z (node:2485) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T15:54:49.9525883Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T15:54:49.9607177Z With the provided path, there will be 3 files uploaded
+2026-12-01T15:54:49.9607754Z Artifact name is valid!
+2026-12-01T15:54:49.9607980Z Root directory input is valid!
+2026-12-01T15:54:50.3655770Z Beginning upload of artifact content to blob storage
+2026-12-01T15:54:50.4612916Z (node:2485) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T15:54:50.7917185Z Uploaded bytes 4226
+2026-12-01T15:54:50.8800422Z Finished uploading artifact content to blob storage!
+2026-12-01T15:54:50.8800967Z SHA256 digest of uploaded artifact zip is 1091b57b03938e83423f9cdd1f8d8971707315c0dc1da4e01edb73aac7122232
+2026-12-01T15:54:50.8801660Z Finalizing artifact upload
+2026-12-01T15:54:51.3212900Z Artifact sheker-quality-results.zip successfully finalized. Artifact ID 15507867258
+2026-12-01T15:54:51.3214527Z Artifact sheker-quality-results has been successfully uploaded! Final size is 4226 bytes. Artifact ID is 15507867258
+2026-12-01T15:54:51.3216824Z Artifact download URL: https://github.com/raika-lls/sheker/actions/runs/46684663020/artifacts/15507867258

@@ -1,0 +1,63 @@
+{
+  "environment": {
+    "started_utc": "2026-12-01T15:48:34.714909+00:00",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "total_ram_mb": 15556,
+    "server": "Waitress 8 threads, SQLite WAL; loopback 127.0.0.1",
+    "workload": "4 catalog : 1 own orders : 1 checkout (POST, GET, demo payment); think time 0.3-0.8 s",
+    "authentication": "one actual login before timed phase; shared synthetic buyer session; login throughput not measured",
+    "cpu_definition": "server process CPU percent, 100% = one logical core; load generator excluded"
+  },
+  "scenarios": [
+    {
+      "users": 5,
+      "duration_s": 60,
+      "requests": 658,
+      "failures": 0,
+      "average_ms": 13.27058161491398,
+      "p95_ms": 44.0,
+      "rps": 11.259359582328472,
+      "cpu_avg": 6.24,
+      "cpu_max": 15.6,
+      "rss_max_mb": 50.06
+    },
+    {
+      "users": 20,
+      "duration_s": 120,
+      "requests": 5516,
+      "failures": 0,
+      "average_ms": 15.926226594276319,
+      "p95_ms": 35.0,
+      "rps": 46.434533194892246,
+      "cpu_avg": 30.75,
+      "cpu_max": 59.3,
+      "rss_max_mb": 51.39
+    },
+    {
+      "users": 50,
+      "duration_s": 180,
+      "requests": 18282,
+      "failures": 0,
+      "average_ms": 71.07693336039638,
+      "p95_ms": 81.0,
+      "rps": 102.56420721564037,
+      "cpu_avg": 55.31,
+      "cpu_max": 115.5,
+      "rss_max_mb": 53.12
+    },
+    {
+      "users": 100,
+      "duration_s": 180,
+      "requests": 37781,
+      "failures": 0,
+      "average_ms": 47.829918305394806,
+      "p95_ms": 97.0,
+      "rps": 210.70305075587402,
+      "cpu_avg": 113.38,
+      "cpu_max": 185.7,
+      "rss_max_mb": 54.66
+    }
+  ]
+}

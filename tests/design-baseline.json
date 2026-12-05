@@ -1,0 +1,161 @@
+{
+  "banoffee.jpeg": {
+    "sha256": "ac926ba6df9cff317d7ea17369c13e163bfcb9d090337eb525cc4619b43a4f0b"
+  },
+  "benmaca.jpeg": {
+    "sha256": "87e948f3469953c8aa69eb02ae18bb67fcca1034318d854d8d0887e0c93b861b"
+  },
+  "benn.jpg": {
+    "sha256": "81ef430fd96224145d518aa15be538e6546c39f2d0b8ef33ad58d59b7f3d6534"
+  },
+  "cake-size-3d.html": {
+    "styles": [
+      "<style>\r\n    *{\r\n      box-sizing:border-box;\r\n      margin:0;\r\n      padding:0;\r\n    }\r\n\r\n    body{\r\n      font-family:'Inter',sans-serif;\r\n      background:#fdfaf8;\r\n      color:#6d5241;\r\n      overflow-x:hidden;\r\n    }\r\n\r\n    .page{\r\n      max-width:1200px;\r\n      margin:40px auto;\r\n      background:#fff;\r\n      border-radius:28px;\r\n      box-shadow:0 10px 30px rgba(0,0,0,0.07);\r\n      overflow:hidden;\r\n      padding:20px;\r\n    }\r\n\r\n    .hero{\r\n      background:#6d5241;\r\n      color:#fff;\r\n      border-radius:20px;\r\n      padding:34px 20px;\r\n      text-align:center;\r\n      margin-bottom:30px;\r\n    }\r\n\r\n    .hero h1{\r\n      font-family:'Playfair Display',serif;\r\n      font-size:40px;\r\n      margin-bottom:12px;\r\n    }\r\n\r\n    .hero p{\r\n      max-width:760px;\r\n      margin:0 auto;\r\n      line-height:1.7;\r\n      font-size:16px;\r\n      opacity:.95;\r\n    }\r\n\r\n    .back-link{\r\n      display:inline-block;\r\n      margin-top:18px;\r\n      color:#fff;\r\n      text-decoration:none;\r\n      border:1px solid rgba(255,255,255,.35);\r\n      padding:10px 18px;\r\n      border-radius:999px;\r\n      transition:.3s;\r\n    }\r\n\r\n    .back-link:hover{\r\n      background:rgba(255,255,255,.12);\r\n    }\r\n\r\n    .viewer-section{\r\n      display:grid;\r\n      grid-template-columns: 1.3fr 0.9fr;\r\n      gap:28px;\r\n      align-items:stretch;\r\n    }\r\n\r\n    .viewer-card,\r\n    .info-card{\r\n      background:#f8f4f1;\r\n      border:1px solid #eadfd7;\r\n      border-radius:24px;\r\n      padding:22px;\r\n    }\r\n\r\n    .viewer-card h2,\r\n    .info-card h2{\r\n      font-family:'Playfair Display',serif;\r\n      font-size:28px;\r\n      margin-bottom:16px;\r\n      color:#5b4335;\r\n    }\r\n\r\n    #viewer3d{\r\n      width:100%;\r\n      height:520px;\r\n      border-radius:20px;\r\n      overflow:hidden;\r\n      background:\r\n        radial-gradient(circle at top, rgba(255,255,255,0.95), rgba(244,237,231,0.95)),\r\n        linear-gradient(180deg, #f9f5f2 0%, #efe5df 100%);\r\n      position:relative;\r\n      border:1px solid #e7d8cf;\r\n    }\r\n\r\n    .hint{\r\n      margin-top:14px;\r\n      font-size:14px;\r\n      line-height:1.6;\r\n      color:#7a6253;\r\n    }\r\n\r\n    .option-group{\r\n      margin-top:8px;\r\n      margin-bottom:24px;\r\n    }\r\n\r\n    .option-label{\r\n      font-size:15px;\r\n      margin-bottom:12px;\r\n      color:#6d5241;\r\n      font-weight:600;\r\n    }\r\n\r\n    .size-buttons{\r\n      display:flex;\r\n      gap:12px;\r\n      flex-wrap:wrap;\r\n    }\r\n\r\n    .size-btn{\r\n      border:none;\r\n      background:#eaded6;\r\n      color:#5f493c;\r\n      padding:12px 18px;\r\n      border-radius:999px;\r\n      cursor:pointer;\r\n      font-size:15px;\r\n      font-weight:600;\r\n      transition:.25s;\r\n    }\r\n\r\n    .size-btn:hover{\r\n      background:#ddcec4;\r\n    }\r\n\r\n    .size-btn.active{\r\n      background:#6d5241;\r\n      color:#fff;\r\n      box-shadow:0 6px 14px rgba(109,82,65,.18);\r\n    }\r\n\r\n    .info-block{\r\n      background:#fff;\r\n      border:1px solid #eadfd7;\r\n      border-radius:18px;\r\n      padding:18px;\r\n      margin-bottom:14px;\r\n    }\r\n\r\n    .info-title{\r\n      font-size:14px;\r\n      color:#8a7162;\r\n      margin-bottom:6px;\r\n    }\r\n\r\n    .info-value{\r\n      font-size:24px;\r\n      font-weight:700;\r\n      color:#4f3b30;\r\n    }\r\n\r\n    .info-text{\r\n      font-size:15px;\r\n      line-height:1.7;\r\n      color:#6d5241;\r\n    }\r\n\r\n    .note{\r\n      margin-top:18px;\r\n      background:#fff7f2;\r\n      border:1px dashed #d9b8a3;\r\n      border-radius:16px;\r\n      padding:16px;\r\n      font-size:14px;\r\n      line-height:1.7;\r\n      color:#7c5f4f;\r\n    }\r\n\r\n    footer{\r\n      margin-top:30px;\r\n      background:#654e3e;\r\n      color:#fff;\r\n      text-align:center;\r\n      padding:15px;\r\n      border-radius:16px;\r\n      font-size:14px;\r\n    }\r\n\r\n    .loading-text{\r\n      position:absolute;\r\n      inset:0;\r\n      display:flex;\r\n      align-items:center;\r\n      justify-content:center;\r\n      font-size:16px;\r\n      color:#6d5241;\r\n      background:rgba(253,250,248,0.75);\r\n      z-index:2;\r\n    }\r\n\r\n    @media (max-width: 900px){\r\n      .viewer-section{\r\n        grid-template-columns:1fr;\r\n      }\r\n\r\n      #viewer3d{\r\n        height:420px;\r\n      }\r\n\r\n      .hero h1{\r\n        font-size:32px;\r\n      }\r\n    }\r\n\r\n    @media (max-width: 600px){\r\n      .page{\r\n        margin:18px;\r\n        padding:14px;\r\n      }\r\n\r\n      .hero{\r\n        padding:28px 16px;\r\n      }\r\n\r\n      .hero h1{\r\n        font-size:28px;\r\n      }\r\n\r\n      .viewer-card h2,\r\n      .info-card h2{\r\n        font-size:24px;\r\n      }\r\n\r\n      #viewer3d{\r\n        height:340px;\r\n      }\r\n\r\n      .size-buttons{\r\n        flex-direction:column;\r\n      }\r\n\r\n      .size-btn{\r\n        width:100%;\r\n      }\r\n    }\r\n  </style>"
+    ],
+    "images": []
+  },
+  "cake.PNG": {
+    "sha256": "f24659d9b32736a3765cd996dc6bb7177d12c6b00dea630a0f205d0f4d8bee0d"
+  },
+  "cake.glb": {
+    "sha256": "1d0fbb93dd8c6c1b0c54280dd2ddc2167aaa8073f151aa520ce80bac4fa21127"
+  },
+  "cape.jpg": {
+    "sha256": "841c3f3d54b3ed41b27d56352a291c53e9eb90a37f3dcec2cd2303e6ae6ea944"
+  },
+  "capeben.jpg": {
+    "sha256": "1cba07563978fb28d0e32c85bdb719b29beeaf4e34dcf2d71eda8bfb9cd62ccb"
+  },
+  "capelambet.jpg": {
+    "sha256": "940b4ca5b29faa779fdd7219940be820f1a4f49b1bba95cac47de6d144fb7b97"
+  },
+  "carrot.jpeg": {
+    "sha256": "a62feb241b314b457021ea7c6c21c9efc85fcc107724e565c56496ce33907e0b"
+  },
+  "cart.html": {
+    "styles": [
+      "<style>\r\n    body {\r\n      margin: 0;\r\n      font-family: 'Inter', sans-serif;\r\n      background: #fdfaf8;\r\n      color: #6d5241;\r\n    }\r\n\r\n    .wrapper {\r\n      max-width: 950px;\r\n      margin: 50px auto;\r\n      background: white;\r\n      border-radius: 25px;\r\n      padding: 40px;\r\n      box-shadow: 0 10px 30px rgba(0,0,0,0.08);\r\n    }\r\n\r\n    h1, h2, h3 {\r\n      text-align: center;\r\n      font-family: 'Playfair Display', serif;\r\n    }\r\n\r\n    .top-actions {\r\n      display: flex;\r\n      justify-content: center;\r\n      gap: 12px;\r\n      flex-wrap: wrap;\r\n      margin: 18px 0 28px;\r\n    }\r\n\r\n    .btn {\r\n      padding: 12px 24px;\r\n      background: #6d5241;\r\n      color: white;\r\n      border: none;\r\n      border-radius: 15px;\r\n      font-size: 16px;\r\n      cursor: pointer;\r\n      margin-top: 10px;\r\n      display: inline-block;\r\n      text-decoration: none;\r\n      transition: 0.2s ease;\r\n    }\r\n\r\n    .btn:hover {\r\n      background: #5a4032;\r\n    }\r\n\r\n    .btn-small {\r\n      padding: 10px 18px;\r\n      font-size: 14px;\r\n    }\r\n\r\n    .btn-light {\r\n      background: #fff0e8;\r\n      color: #6d5241;\r\n    }\r\n\r\n    .cart-item {\r\n      display: flex;\r\n      gap: 20px;\r\n      align-items: center;\r\n      margin-bottom: 24px;\r\n      padding-bottom: 20px;\r\n      border-bottom: 1px solid #f0e4dd;\r\n    }\r\n\r\n    .cart-item img {\r\n      width: 120px;\r\n      height: 120px;\r\n      border-radius: 20px;\r\n      object-fit: cover;\r\n    }\r\n\r\n    .price {\r\n      font-size: 18px;\r\n      font-weight: bold;\r\n    }\r\n\r\n    .section {\r\n      display: none;\r\n      margin-top: 40px;\r\n    }\r\n\r\n    .summary-box {\r\n      background: #fff8f3;\r\n      border: 1px solid #ead8cc;\r\n      border-radius: 20px;\r\n      padding: 22px;\r\n      margin-bottom: 30px;\r\n      display: none;\r\n    }\r\n\r\n    .summary-grid {\r\n      display: grid;\r\n      grid-template-columns: 1fr 1fr;\r\n      gap: 16px;\r\n      margin-top: 16px;\r\n    }\r\n\r\n    .summary-card {\r\n      background: white;\r\n      border: 1px solid #eadfd7;\r\n      border-radius: 16px;\r\n      padding: 16px;\r\n    }\r\n\r\n    .summary-card p {\r\n      margin: 0;\r\n      line-height: 1.7;\r\n      font-size: 14px;\r\n    }\r\n\r\n    .filling-list {\r\n      list-style: none;\r\n      padding-left: 0;\r\n      margin-top: 12px;\r\n    }\r\n\r\n    .filling-list li {\r\n      padding: 8px 0;\r\n      border-bottom: 1px dashed #ead8cc;\r\n      display: flex;\r\n      justify-content: space-between;\r\n      gap: 10px;\r\n      font-size: 14px;\r\n    }\r\n\r\n    .filling-list li:last-child {\r\n      border-bottom: none;\r\n    }\r\n\r\n    .extras-box {\r\n      display: none;\r\n      margin: 20px 0 25px;\r\n      padding: 18px;\r\n      border-radius: 18px;\r\n      background: #fff8f3;\r\n      border: 1px solid #ead8cc;\r\n    }\r\n\r\n    .extras-row {\r\n      display: none;\r\n      margin-top: 12px;\r\n      font-size: 15px;\r\n      color: #6d5241;\r\n    }\r\n\r\n    .pay-box {\r\n      max-width: 420px;\r\n      margin: 0 auto;\r\n      display: flex;\r\n      flex-direction: column;\r\n      gap: 10px;\r\n    }\r\n\r\n    .pay-box button {\r\n      width: 100%;\r\n      padding: 10px;\r\n      border-radius: 12px;\r\n      border: none;\r\n      background: #f3ece7;\r\n      color: #6d5241;\r\n      cursor: pointer;\r\n      font-size: 15px;\r\n    }\r\n\r\n    .timeline {\r\n      margin: 40px 0;\r\n      position: relative;\r\n    }\r\n\r\n    .line {\r\n      height: 4px;\r\n      background: #e0d4cc;\r\n      border-radius: 5px;\r\n      position: relative;\r\n    }\r\n\r\n    .cake {\r\n      position: absolute;\r\n      top: -18px;\r\n      left: 0%;\r\n      font-size: 28px;\r\n      transition: left 0.5s ease;\r\n    }\r\n\r\n    .steps {\r\n      display: flex;\r\n      justify-content: space-between;\r\n      font-size: 14px;\r\n      margin-top: 10px;\r\n    }\r\n\r\n    .address input {\r\n      width: calc(100% - 20px);\r\n      padding: 10px;\r\n      margin-top: 8px;\r\n      border-radius: 10px;\r\n      border: 1px solid #ddd;\r\n      font-family: 'Inter', sans-serif;\r\n    }\r\n\r\n    .saved-address {\r\n      padding: 12px;\r\n      background: #f3ece7;\r\n      border-radius: 12px;\r\n      margin-top: 10px;\r\n    }\r\n\r\n    iframe {\r\n      width: 100%;\r\n      height: 300px;\r\n      border-radius: 20px;\r\n      border: none;\r\n      margin-top: 20px;\r\n    }\r\n\r\n    .custom-design-box {\r\n      background: #fff8f3;\r\n      border: 1px solid #ead8cc;\r\n      border-radius: 20px;\r\n      padding: 22px;\r\n      margin-top: 30px;\r\n    }\r\n\r\n    .custom-design-box p {\r\n      line-height: 1.8;\r\n      font-size: 14px;\r\n      margin: 10px 0 14px;\r\n    }\r\n\r\n    .custom-design-actions {\r\n      display: flex;\r\n      gap: 12px;\r\n      flex-wrap: wrap;\r\n      justify-content: center;\r\n    }\r\n\r\n    .empty-box {\r\n      text-align: center;\r\n      width: 100%;\r\n      padding: 30px 0;\r\n    }\r\n\r\n    @media (max-width: 760px) {\r\n      .wrapper {\r\n        margin: 20px 12px;\r\n        padding: 22px 16px;\r\n      }\r\n\r\n      .cart-item {\r\n        flex-direction: column;\r\n        text-align: center;\r\n      }\r\n\r\n      .summary-grid {\r\n        grid-template-columns: 1fr;\r\n      }\r\n    }\r\n  </style>"
+    ],
+    "images": [
+      "<img src=\"${item.image}\" alt=\"${item.name}\">"
+    ]
+  },
+  "cherry.jpeg": {
+    "sha256": "8183a8f67b1b1af1dfde67ee92e06e3a6c992894a781f34c51b4234279c23188"
+  },
+  "finance.html": {
+    "styles": [
+      "<style>\r\n    body{\r\n      font-family: Arial, sans-serif;\r\n      background:#f8f4f1;\r\n      color:#5b4335;\r\n      padding:30px;\r\n    }\r\n\r\n    h1,h2{\r\n      margin-bottom:15px;\r\n    }\r\n\r\n    .cards{\r\n      display:flex;\r\n      gap:20px;\r\n      flex-wrap:wrap;\r\n      margin-bottom:30px;\r\n    }\r\n\r\n    .card{\r\n      background:white;\r\n      border-radius:16px;\r\n      padding:20px;\r\n      min-width:220px;\r\n      box-shadow:0 4px 10px rgba(0,0,0,0.08);\r\n    }\r\n\r\n    .value{\r\n      font-size:28px;\r\n      font-weight:bold;\r\n      margin-top:8px;\r\n    }\r\n\r\n    table{\r\n      width:100%;\r\n      border-collapse:collapse;\r\n      background:white;\r\n      margin-bottom:30px;\r\n      box-shadow:0 4px 10px rgba(0,0,0,0.06);\r\n    }\r\n\r\n    th, td{\r\n      border:1px solid #ddd;\r\n      padding:12px;\r\n      text-align:left;\r\n    }\r\n\r\n    th{\r\n      background:#6d5241;\r\n      color:white;\r\n    }\r\n  </style>"
+    ],
+    "images": []
+  },
+  "genn.jpeg": {
+    "sha256": "c7822a180eba40f59cbe4d0577b72be54bf13626c2036732687686d869753061"
+  },
+  "honey.jpeg": {
+    "sha256": "285cffba0c6adc8b4caa59ab805b1459c6de229f848c6221132d2c3ddbab28cb"
+  },
+  "index.html": {
+    "styles": [],
+    "images": [
+      "<img src=\"sheker.jpeg\" alt=\"Кондитерская Шекер\" width=\"450\" height=\"200\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"lambet.jpg\" alt=\"Ламбет\">",
+      "<img src=\"benn.jpg\" alt=\"Бенто\">",
+      "<img src=\"lamben.jpg\" alt=\"Бенто + Ламбет\">",
+      "<img src=\"cape.jpg\" alt=\"Капкейки\">",
+      "<img src=\"capeben.jpg\" alt=\"Капкейки с Бенто\">",
+      "<img src=\"capelambet.jpg\" alt=\"Капкейки с Ламбет\">",
+      "<img src=\"macaroon.jpeg\" alt=\"Макарон\">",
+      "<img src=\"benmaca.jpeg\" alt=\"Макароны с Бенто\">"
+    ]
+  },
+  "lamben.jpg": {
+    "sha256": "cec928fc115d762a10b2dae9759501c1b66b0e3292e6501784a5a2ccda560fe3"
+  },
+  "lambet.jpg": {
+    "sha256": "fbbfe87518955ad76237b0ee396975498f9757119e643219412e9c78fc105e70"
+  },
+  "maca.jpeg": {
+    "sha256": "0fbe1de54ce2857c280bc21579a65f809e54b74e396099b582f364880b7ca729"
+  },
+  "macaroon.jpeg": {
+    "sha256": "ac9a2c8b262c959bd5d38d6057251661e6ef8ca06b686d2be914c2179b786ddd"
+  },
+  "main.css": {
+    "sha256": "b76cdbffbfb19a266003be77b5e34c97573c5375201e2dd4bcc0823292d98928"
+  },
+  "orders.html": {
+    "styles": [],
+    "images": []
+  },
+  "oreo.jpeg": {
+    "sha256": "00f6f42f043d21654568bbe43dee6342bee6afc2cbd8e6c444396b4684e93561"
+  },
+  "oreoforrw.jpeg": {
+    "sha256": "5b316074c42e3d30ea1f9a8565f3431d190cd9efdf26ee12435ccc6d187075f2"
+  },
+  "profile.css": {
+    "sha256": "a4799068d137c0995f90c5af54d1567a971928814f4493434be5ae0633291649"
+  },
+  "projectNA3.html": {
+    "styles": [
+      "<style>\r\n    *{\r\n      box-sizing:border-box;\r\n      margin:0;\r\n      padding:0;\r\n    }\r\n\r\n    body{\r\n      font-family:'Inter',sans-serif;\r\n      background-color:#fdfaf8;\r\n      color:#6d5241;\r\n      overflow-x:hidden;\r\n      scroll-behavior:smooth;\r\n    }\r\n\r\n    .wrapper{\r\n      max-width:1200px;\r\n      margin:40px auto;\r\n      padding:20px;\r\n      border-radius:25px;\r\n      background:white;\r\n      box-shadow:0 10px 30px rgba(0,0,0,0.07);\r\n      overflow:hidden;\r\n      position:relative;\r\n      z-index:1;\r\n    }\r\n\r\n    header{\r\n      background:white;\r\n      text-align:center;\r\n      padding:10px 0;\r\n    }\r\n\r\n    .hero{\r\n      background-color:#6d5241;\r\n      border-radius:15px;\r\n      padding:40px 20px;\r\n      margin-top:30px;\r\n      color:white;\r\n      text-align:center;\r\n    }\r\n\r\n    .hero h1{\r\n      font-family:'Playfair Display',serif;\r\n      font-size:42px;\r\n      font-weight:600;\r\n      margin-bottom:20px;\r\n      letter-spacing:1px;\r\n    }\r\n\r\n    nav a{\r\n      color:white;\r\n      margin:0 20px;\r\n      text-decoration:none;\r\n      font-size:18px;\r\n      font-weight:500;\r\n      transition:all 0.3s;\r\n    }\r\n\r\n    nav a:hover{\r\n      text-decoration:underline;\r\n    }\r\n\r\n    footer{\r\n      background-color:#654e3e;\r\n      color:white;\r\n      text-align:center;\r\n      padding:15px;\r\n      border-radius:15px;\r\n      margin-top:50px;\r\n      font-size:14px;\r\n    }\r\n\r\n    /* падающие тортики */\r\n    .cake-left, .cake-right{\r\n      position:fixed;\r\n      z-index:0;\r\n      pointer-events:none;\r\n      animation:falling 6s linear infinite;\r\n    }\r\n\r\n    .cake-left{ left:5vw; top:-50px; }\r\n    .cake-right{ right:5vw; top:-50px; }\r\n    .delay1{ left:15vw; animation-delay:1s; }\r\n    .delay2{ right:15vw; animation-delay:2s; }\r\n    .delay3{ left:25vw; animation-delay:3s; }\r\n    .delay4{ right:25vw; animation-delay:4s; }\r\n\r\n    @keyframes falling{\r\n      0%{ transform:translateY(-50px) rotate(0deg); opacity:0; }\r\n      10%{ opacity:1; }\r\n      50%{ transform:translateY(50vh) rotate(180deg); opacity:1; }\r\n      100%{ transform:translateY(110vh) rotate(360deg); opacity:0; }\r\n    }\r\n\r\n    #catalog{\r\n      margin-top:60px;\r\n    }\r\n\r\n    .catalog-title{\r\n      text-align:center;\r\n      font-size:32px;\r\n      margin:30px 0 20px;\r\n      font-family:'Playfair Display',serif;\r\n    }\r\n\r\n    .catalog-subtext{\r\n      font-size:14px;\r\n      color:#666;\r\n      text-align:center;\r\n      margin:10px 20px 22px;\r\n      line-height:1.7;\r\n    }\r\n\r\n    .top-actions{\r\n      text-align:center;\r\n      margin-bottom:28px;\r\n      display:flex;\r\n      justify-content:center;\r\n      gap:14px;\r\n      flex-wrap:wrap;\r\n    }\r\n\r\n    .reviews-btn,\r\n    .cart-link-btn,\r\n    .whatsapp-btn,\r\n    .contact-btn{\r\n      display:inline-block;\r\n      padding:12px 24px;\r\n      background-color:#6d5241;\r\n      color:white;\r\n      border-radius:999px;\r\n      text-decoration:none;\r\n      font-weight:500;\r\n      transition:0.25s ease;\r\n      box-shadow:0 5px 15px rgba(0,0,0,0.08);\r\n      border:none;\r\n      cursor:pointer;\r\n    }\r\n\r\n    .reviews-btn:hover,\r\n    .cart-link-btn:hover,\r\n    .whatsapp-btn:hover,\r\n    .contact-btn:hover{\r\n      background-color:#5a4336;\r\n      transform:translateY(-2px);\r\n    }\r\n\r\n    .selected-cake-box{\r\n      max-width:820px;\r\n      margin:0 auto 28px;\r\n      background:#f5f1ed;\r\n      border:1px solid #eadfd7;\r\n      border-radius:20px;\r\n      padding:20px 22px;\r\n      box-shadow:0 4px 12px rgba(0,0,0,0.04);\r\n    }\r\n\r\n    .selected-cake-title{\r\n      font-family:'Playfair Display',serif;\r\n      font-size:24px;\r\n      margin-bottom:8px;\r\n      text-align:center;\r\n      color:#4d3a2f;\r\n    }\r\n\r\n    .selected-cake-text{\r\n      text-align:center;\r\n      font-size:15px;\r\n      line-height:1.7;\r\n      color:#6d5241;\r\n    }\r\n\r\n    .product-grid{\r\n      display:grid;\r\n      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));\r\n      gap:30px;\r\n    }\r\n\r\n    .product-card{\r\n      background-color:#fff;\r\n      padding:20px;\r\n      border-radius:18px;\r\n      text-align:center;\r\n      box-shadow:0 2px 8px rgba(0,0,0,0.05);\r\n      border:1px solid #e8dcd4;\r\n      transition:transform 0.25s, box-shadow 0.25s;\r\n      cursor:pointer;\r\n      position:relative;\r\n    }\r\n\r\n    .product-card:hover{\r\n      transform:translateY(-8px);\r\n      box-shadow:0 10px 25px rgba(0,0,0,0.08);\r\n    }\r\n\r\n    .product-card img{\r\n      width:100%;\r\n      height:300px;\r\n      object-fit:cover;\r\n      border-radius:12px;\r\n      display:block;\r\n    }\r\n\r\n    .product-name{\r\n      font-size:20px;\r\n      margin:15px 0 10px;\r\n      color:#3b3028;\r\n      font-weight:600;\r\n    }\r\n\r\n    .product-price{\r\n      font-weight:bold;\r\n      color:#3b3028;\r\n      font-size:18px;\r\n      margin-bottom:14px;\r\n    }\r\n\r\n    .add-btn{\r\n      width:100%;\r\n      padding:12px 16px;\r\n      border:none;\r\n      border-radius:14px;\r\n      background:#6d5241;\r\n      color:white;\r\n      font-size:15px;\r\n      font-weight:500;\r\n      cursor:pointer;\r\n      transition:0.25s ease;\r\n    }\r\n\r\n    .add-btn:hover{\r\n      background:#573f31;\r\n    }\r\n\r\n    .mini-cart{\r\n      position:fixed;\r\n      bottom:25px;\r\n      right:25px;\r\n      background:white;\r\n      border-radius:20px;\r\n      padding:12px 16px;\r\n      display:none;\r\n      align-items:center;\r\n      gap:12px;\r\n      box-shadow:0 8px 25px rgba(0,0,0,0.15);\r\n      cursor:pointer;\r\n      z-index:1000;\r\n      animation:slideUp 0.35s ease;\r\n      min-width:260px;\r\n    }\r\n\r\n    .mini-cart img{\r\n      width:52px;\r\n      height:52px;\r\n      border-radius:12px;\r\n      object-fit:cover;\r\n    }\r\n\r\n    .mini-title{\r\n      font-size:14px;\r\n      font-weight:600;\r\n      color:#3b3028;\r\n      margin-bottom:4px;\r\n    }\r\n\r\n    .mini-price{\r\n      font-size:13px;\r\n      color:#6d5241;\r\n    }\r\n\r\n    @keyframes slideUp{\r\n      from{\r\n        transform:translateY(30px);\r\n        opacity:0;\r\n      }\r\n      to{\r\n        transform:translateY(0);\r\n        opacity:1;\r\n      }\r\n    }\r\n\r\n    .order-details{\r\n      display:none;\r\n      max-width:900px;\r\n      margin:34px auto 0;\r\n      background:#fff8f3;\r\n      border:1px solid #ead8cc;\r\n      border-radius:22px;\r\n      padding:26px 24px;\r\n      box-shadow:0 8px 24px rgba(0,0,0,0.05);\r\n    }\r\n\r\n    .order-details h2{\r\n      font-family:'Playfair Display',serif;\r\n      font-size:28px;\r\n      text-align:center;\r\n      margin-bottom:20px;\r\n      color:#4d3a2f;\r\n    }\r\n\r\n    .details-grid{\r\n      display:grid;\r\n      grid-template-columns:1fr 1fr;\r\n      gap:18px;\r\n      margin-bottom:20px;\r\n    }\r\n\r\n    .detail-card{\r\n      background:white;\r\n      border:1px solid #eadfd7;\r\n      border-radius:16px;\r\n      padding:18px;\r\n    }\r\n\r\n    .detail-card h3{\r\n      margin-bottom:10px;\r\n      font-size:17px;\r\n      color:#4d3a2f;\r\n    }\r\n\r\n    .detail-card p{\r\n      line-height:1.7;\r\n      font-size:14px;\r\n    }\r\n\r\n    .filling-list{\r\n      list-style:none;\r\n      padding-left:0;\r\n      margin:0;\r\n    }\r\n\r\n    .filling-list li{\r\n      padding:8px 0;\r\n      border-bottom:1px dashed #ead8cc;\r\n      font-size:14px;\r\n      display:flex;\r\n      justify-content:space-between;\r\n      gap:10px;\r\n    }\r\n\r\n    .filling-list li:last-child{\r\n      border-bottom:none;\r\n    }\r\n\r\n    .custom-design-box{\r\n      background:white;\r\n      border:1px solid #eadfd7;\r\n      border-radius:18px;\r\n      padding:18px;\r\n      margin-top:8px;\r\n    }\r\n\r\n    .custom-design-box h3{\r\n      margin-bottom:8px;\r\n      font-size:18px;\r\n      color:#4d3a2f;\r\n    }\r\n\r\n    .custom-design-box p{\r\n      font-size:14px;\r\n      line-height:1.8;\r\n      margin-bottom:15px;\r\n    }\r\n\r\n    .custom-design-actions{\r\n      display:flex;\r\n      gap:12px;\r\n      flex-wrap:wrap;\r\n    }\r\n\r\n    .toast-note{\r\n      position:fixed;\r\n      left:50%;\r\n      bottom:95px;\r\n      transform:translateX(-50%);\r\n      background:#6d5241;\r\n      color:white;\r\n      padding:12px 18px;\r\n      border-radius:999px;\r\n      font-size:14px;\r\n      box-shadow:0 8px 20px rgba(0,0,0,0.18);\r\n      opacity:0;\r\n      pointer-events:none;\r\n      transition:0.25s ease;\r\n      z-index:14000;\r\n    }\r\n\r\n    .toast-note.show{\r\n      opacity:1;\r\n      bottom:110px;\r\n    }\r\n\r\n    @media (max-width:760px){\r\n      .details-grid{\r\n        grid-template-columns:1fr;\r\n      }\r\n\r\n      .hero h1{\r\n        font-size:34px;\r\n      }\r\n\r\n      nav a{\r\n        display:inline-block;\r\n        margin:8px 10px;\r\n      }\r\n\r\n      .mini-cart{\r\n        right:12px;\r\n        left:12px;\r\n        bottom:12px;\r\n        min-width:auto;\r\n      }\r\n    }\r\n  </style>"
+    ],
+    "images": [
+      "<img src=\"sheker.jpeg\" alt=\"Кондитерская Шекер\" width=\"450\" height=\"200\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"cake.PNG\" alt=\"cake\" width=\"50\" height=\"50\">",
+      "<img src=\"oreo.jpeg\" alt=\"Орео\">",
+      "<img src=\"cherry.jpeg\" alt=\"Вишня-кокос\">",
+      "<img src=\"carrot.jpeg\" alt=\"Морковный\">",
+      "<img src=\"sakura.jpeg\" alt=\"Сакура\">",
+      "<img src=\"honey.jpeg\" alt=\"Медовик\">",
+      "<img src=\"strawberry.jpeg\" alt=\"Клубника\">",
+      "<img src=\"banoffee.jpeg\" alt=\"Баноффи\">",
+      "<img src=\"genn.jpeg\" alt=\"Ген пати\">",
+      "<img src=\"oreo.jpeg\" alt=\"Товар\">"
+    ]
+  },
+  "projectNA4.html": {
+    "styles": [
+      "<style>\r\n    * {\r\n      box-sizing: border-box;\r\n      margin: 0;\r\n      padding: 0;\r\n    }\r\n\r\n    body {\r\n      font-family: 'Inter', sans-serif;\r\n      background-color: #fdfaf8;\r\n      color: #6d5241;\r\n      line-height: 1.6;\r\n    }\r\n\r\n    h2 {\r\n      font-family: 'Playfair Display', serif;\r\n      font-size: 30px;\r\n      margin-bottom: 30px;\r\n    }\r\n\r\n    #contacts {\r\n      padding: 60px 20px;\r\n      text-align: center;\r\n    }\r\n\r\n    form {\r\n      max-width: 500px;\r\n      margin: 0 auto;\r\n      background: #f5f1ed;\r\n      padding: 30px 25px;\r\n      border-radius: 20px;\r\n      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);\r\n      display: flex;\r\n      flex-direction: column;\r\n      gap: 15px;\r\n    }\r\n\r\n    input, textarea {\r\n      padding: 12px 15px;\r\n      border-radius: 10px;\r\n      border: 1px solid #e2d6cd;\r\n      font-size: 16px;\r\n      font-family: 'Inter', sans-serif;\r\n    }\r\n\r\n    button {\r\n      padding: 12px;\r\n      border: none;\r\n      border-radius: 10px;\r\n      background-color: #6d5241;\r\n      color: white;\r\n      font-size: 16px;\r\n      font-family: 'Inter', sans-serif;\r\n      cursor: pointer;\r\n      transition: background 0.3s ease;\r\n    }\r\n\r\n    button:hover {\r\n      background-color: #5a4236;\r\n    }\r\n\r\n    .social-links {\r\n      margin-top: 40px;\r\n    }\r\n\r\n    .social-links p {\r\n      font-size: 15px;\r\n      margin-bottom: 10px;\r\n    }\r\n\r\n    .social-links a {\r\n      margin: 0 10px;\r\n      color: #6d5241;\r\n      text-decoration: none;\r\n      font-weight: 500;\r\n      transition: color 0.3s ease;\r\n    }\r\n\r\n    .social-links a:hover {\r\n      color: #a87c65;\r\n    }\r\n  </style>",
+      "<style>\r\n  .fade-in {\r\n    opacity: 0;\r\n    transform: translateY(20px);\r\n    animation: fadeInUp 0.6s forwards;\r\n  }\r\n\r\n  @keyframes fadeInUp {\r\n    to {\r\n      opacity: 1;\r\n      transform: translateY(0);\r\n    }\r\n  }\r\n\r\n  button:hover {\r\n    background-color: #e63946;\r\n  }\r\n</style>"
+    ],
+    "images": []
+  },
+  "reviews.html": {
+    "styles": [
+      "<style>\r\n*{margin:0; padding:0; box-sizing:border-box;}\r\nbody{font-family:'Inter',sans-serif; background:#fdfaf8; color:#6d5241;}\r\n.wrapper{max-width:900px; margin:40px auto; padding:30px; background:white; border-radius:25px; box-shadow:0 10px 30px rgba(0,0,0,0.07);}\r\nh1{ text-align:center; margin-bottom:40px; font-family:'Playfair Display', serif;}\r\n.back-btn{ display:inline-block; margin-bottom:30px; color:white; background:#6d5241; padding:10px 25px; border-radius:25px; text-decoration:none;}\r\n.filling{margin-bottom:70px; padding-bottom:40px; border-bottom:1px solid #eee;}\r\n.filling img{ width:50%; max-height:300px; object-fit:cover; border-radius:15px;}\r\n.filling h2{ margin:15px 0 5px;}\r\n.calories{ font-size:13px; color:#999; margin-bottom:20px;}\r\n.reviews-container{margin-bottom:10px;}\r\n.review-box{ background:#f9f4f1; padding:18px; border-radius:14px; margin-bottom:14px; display:none; animation:fade 0.4s ease; position:relative;}\r\n.review-box.active{ display:block; }\r\n.review-name{ font-weight:bold; margin-bottom:5px;}\r\n.review-meta{ font-size:12px; color:#666; margin-top:5px; display:flex; justify-content:space-between; align-items:center;}\r\n.review-stars{ color:#f5a623; }\r\n.like-btn{\r\n  cursor:pointer;\r\n  background:none;\r\n  border:none;\r\n  color:#6d5241;\r\n  font-weight:bold;\r\n  margin-left:5px;\r\n  position:relative;\r\n  transition: color 0.2s;\r\n}\r\n.like-btn:hover{ color:red; }\r\n.like-btn::after{\r\n  content:'Нравится';\r\n  font-size:10px;\r\n  color:#fff;\r\n  background:#6d5241;\r\n  padding:2px 5px;\r\n  border-radius:5px;\r\n  position:absolute;\r\n  top:-20px;\r\n  right:0;\r\n  opacity:0;\r\n  pointer-events:none;\r\n  transition:opacity 0.2s;\r\n}\r\n.like-btn:hover::after{ opacity:1; }\r\n\r\n.buttons{ margin-top:10px;}\r\n.buttons button{ background:#6d5241; color:white; border:none; padding:7px 18px; border-radius:20px; cursor:pointer; margin-right:10px;}\r\n.add-review-btn{ margin-top:20px; display:inline-block; background:#6d5241; color:white; padding:8px 20px; border-radius:20px; cursor:pointer; font-size:14px;}\r\n.review-form{ margin-top:15px; display:none;}\r\n.review-form input, .review-form textarea, .review-form select{ width:100%; padding:8px; margin-bottom:10px; border-radius:10px; border:1px solid #ddd; font-family:'Inter',sans-serif;}\r\n.review-form button{ background:#6d5241; color:white; border:none; padding:8px 20px; border-radius:20px; cursor:pointer;}\r\n@keyframes fade{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }\r\n</style>"
+    ],
+    "images": [
+      "<img src=\"oreo.jpeg\">",
+      "<img src=\"cherry.jpeg\">",
+      "<img src=\"carrot.jpeg\">"
+    ]
+  },
+  "sakura.jpeg": {
+    "sha256": "37dd909fad02ce1f57cbd1400e1bab7f4f33656cabbfcf39ef1978a27d4bc239"
+  },
+  "sheker.db": {
+    "sha256": "88d20d9de409fa8d7525115193b0b0b268cae940d0e05778523dafb334ef579e"
+  },
+  "sheker.jpeg": {
+    "sha256": "68a9f0717f4fab705a6ff8dfe635ac54a692d6044703dda5df1e80def64dd968"
+  },
+  "shke.jpeg": {
+    "sha256": "a72339c4076d05aca642b03c5fc1ddda24b99f8360a0cc58cdb9e2b050ac7733"
+  },
+  "strawberry.jpeg": {
+    "sha256": "dc18244c9e4216648694002e70436f551f40e64d9cfe6cd46acabb763b1b298a"
+  }
+}

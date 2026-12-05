@@ -1,0 +1,88 @@
+2026-12-01T15:54:26.2431967Z ##[group]Run pip install -r requirements.txt pytest==9.2.0 requests==2.34.2 bandit==1.9.4
+2026-12-01T15:54:26.2432560Z [36;1mpip install -r requirements.txt pytest==9.2.0 requests==2.34.2 bandit==1.9.4[0m
+2026-12-01T15:54:26.6113556Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:54:26.6113845Z env:
+2026-12-01T15:54:26.6114109Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6114521Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:26.6114883Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6115215Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6115574Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6115894Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:26.6116332Z ##[endgroup]
+2026-12-01T15:54:28.7328563Z Collecting pytest==9.2.0
+2026-12-01T15:54:28.7761704Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-01T15:54:28.7992602Z Collecting requests==2.34.2
+2026-12-01T15:54:28.8113165Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-01T15:54:28.8283225Z Collecting bandit==1.9.4
+2026-12-01T15:54:28.8398809Z   Downloading bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+2026-12-01T15:54:28.8600700Z Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+2026-12-01T15:54:28.8715244Z   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-01T15:54:29.1024606Z Collecting waitress==3.0.2 (from -r requirements.txt (line 2))
+2026-12-01T15:54:29.1141817Z   Downloading waitress-3.0.2-py3-none-any.whl.metadata (5.8 kB)
+2026-12-01T15:54:29.1307195Z Collecting iniconfig>=2 (from pytest==9.2.0)
+2026-12-01T15:54:29.1425628Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-01T15:54:29.1593697Z Collecting packaging>=24 (from pytest==9.2.0)
+2026-12-01T15:54:29.1725011Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-01T15:54:29.1879163Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+2026-12-01T15:54:29.2000977Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-01T15:54:29.2189486Z Collecting pygments>=2.15 (from pytest==9.2.0)
+2026-12-01T15:54:29.2304549Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-01T15:54:29.3245628Z Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+2026-12-01T15:54:29.3360187Z   Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-01T15:54:29.3647253Z Collecting idna<4,>=2.5 (from requests==2.34.2)
+2026-12-01T15:54:29.3783149Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-01T15:54:29.3987087Z Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+2026-12-01T15:54:29.4113741Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-01T15:54:29.4304447Z Collecting certifi>=2023.5.7 (from requests==2.34.2)
+2026-12-01T15:54:29.4419445Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-01T15:54:29.4711316Z Collecting PyYAML>=5.3.1 (from bandit==1.9.4)
+2026-12-01T15:54:29.4828116Z   Downloading pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-01T15:54:29.5014879Z Collecting stevedore>=1.20.0 (from bandit==1.9.4)
+2026-12-01T15:54:29.5128877Z   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-01T15:54:29.5400617Z Collecting rich (from bandit==1.9.4)
+2026-12-01T15:54:29.5514554Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-01T15:54:29.5681715Z Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.5797864Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-01T15:54:29.5975216Z Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.6106701Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-01T15:54:29.6257690Z Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.6378841Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-01T15:54:29.6545903Z Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.6665731Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-01T15:54:29.7035987Z Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.7170647Z   Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-01T15:54:29.7352991Z Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.7472124Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-01T15:54:29.7675438Z Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4)
+2026-12-01T15:54:29.7791487Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-01T15:54:29.7960033Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4)
+2026-12-01T15:54:29.8077460Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-01T15:54:29.8211786Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-01T15:54:29.8655898Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-01T15:54:29.8793218Z Downloading bandit-1.9.4-py3-none-any.whl (134 kB)
+2026-12-01T15:54:29.8926999Z Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-01T15:54:29.9055291Z Downloading waitress-3.0.2-py3-none-any.whl (56 kB)
+2026-12-01T15:54:29.9239643Z Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-01T15:54:29.9387573Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-01T15:54:29.9513239Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-01T15:54:29.9648550Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-01T15:54:29.9778288Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-01T15:54:29.9906362Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-01T15:54:30.0043357Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-01T15:54:30.0172542Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-01T15:54:30.0297500Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-01T15:54:30.0425099Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-01T15:54:30.0557147Z Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-01T15:54:30.0680035Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-01T15:54:30.0812703Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-01T15:54:30.1313465Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 73.2 MB/s  0:00:00
+2026-12-01T15:54:30.1428819Z Downloading pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (819 kB)
+2026-12-01T15:54:30.1476232Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 819.5/819.5 kB 163.7 MB/s  0:00:00
+2026-12-01T15:54:30.1587845Z Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+2026-12-01T15:54:30.1717538Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-01T15:54:30.1845471Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-12-01T15:54:30.1977817Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-12-01T15:54:30.2103012Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-01T15:54:30.6452410Z Installing collected packages: waitress, urllib3, stevedore, PyYAML, pygments, pluggy, packaging, mdurl, markupsafe, itsdangerous, iniconfig, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, pytest, markdown-it-py, jinja2, rich, Flask, bandit
+2026-12-01T15:54:32.3865366Z 
+2026-12-01T15:54:32.3882580Z Successfully installed Flask-3.1.3 PyYAML-6.0.4 bandit-1.9.4 blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 idna-3.20 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markdown-it-py-4.3.0 markupsafe-3.0.4 mdurl-0.1.2 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 requests-2.34.2 rich-15.0.0 stevedore-5.10.0 urllib3-2.8.0 waitress-3.0.2 werkzeug-3.1.9

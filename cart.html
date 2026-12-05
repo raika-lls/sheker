@@ -344,7 +344,8 @@
 <button onclick="fakePay('Halyk Bank')">Halyk Bank</button>
 <button onclick="fakePay('Freedom Bank')">Freedom Bank</button>
 <button onclick="fakePay('Eurasian Bank')">Eurasian Bank</button>
-      <button>Ввести карту вручную</button>
+      <button disabled title="В учебном режиме данные карты не запрашиваются">Ввести карту вручную</button>
+      <p>Учебная оплата — деньги не списываются.</p>
     </div>
   </div>
 
@@ -404,6 +405,7 @@
   </div>
 </div>
 
+<script src="profile.js"></script>
 <script>
   const cartItemEl = document.getElementById('cartItem');
   const orderSummary = document.getElementById('orderSummary');
@@ -608,8 +610,32 @@
     payment.style.display = 'block';
   };
 
-  window.fakePay = function(bankName) {
-    alert(`Оплата через ${bankName} успешно выполнена ✅`);
+  let checkoutBusy = false;
+  window.fakePay = async function(bankName) {
+    if (checkoutBusy) return;
+    checkoutBusy = true;
+    try {
+      const api = window.ShekerAPI;
+      await api.ready;
+      if (!api.user) { location.href = '/?login=1&next=cart'; return; }
+      const cart = getCart();
+      const payload = {customer_name: api.user.first_name, phone: api.user.phone,
+        cake_code: localStorage.getItem('selectedCakeCode') || 'bento', size_cm: 10,
+        candles_postcard: getExtras(), items: cart.map(i => ({filling_code: i.id, qty: i.qty}))};
+      const fingerprint = JSON.stringify(payload);
+      let checkout = JSON.parse(sessionStorage.getItem('shekerCheckout') || 'null');
+      if (!checkout || checkout.fingerprint !== fingerprint) {
+        checkout = {fingerprint, key: crypto.randomUUID()};
+        sessionStorage.setItem('shekerCheckout', JSON.stringify(checkout));
+      }
+      const order = await api.request('/api/orders', 'POST', payload, {'Idempotency-Key': checkout.key});
+      await api.request('/api/orders/' + order.order_id + '/payment', 'POST', {method: bankName});
+      document.querySelector('#pickupSection strong').textContent = 'Заказ №' + order.order_id;
+      summaryTotal.textContent = formatTg(order.total_price);
+      alert('Заказ №' + order.order_id + ' сохранён. Учебная оплата через ' + bankName + ': деньги не списываются.');
+    } catch (error) { alert(error.message); return; }
+    finally { checkoutBusy = false; }
+
 
     success.style.display = 'block';
     cake.style.left = '0%';
@@ -648,7 +674,11 @@
 
     fullAddr = fullAddr.slice(0, -2);
 
-    addrDiv.innerHTML = `<div class="saved-address"><strong>Адрес доставки:</strong> ${fullAddr}</div>`;
+    addrDiv.textContent = '';
+    const saved = document.createElement('div');
+    saved.className = 'saved-address';
+    saved.textContent = 'Адрес доставки: ' + fullAddr;
+    addrDiv.append(saved);
 
     document.getElementById('courierStatus').style.display = 'block';
 

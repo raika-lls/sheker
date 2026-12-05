@@ -1,0 +1,421 @@
+2026-12-01T15:54:13.7752132Z Current runner version: '2.338.2'
+2026-12-01T15:54:13.7768267Z ##[group]Runner Image Provisioner
+2026-12-01T15:54:13.7768902Z Hosted Compute Agent
+2026-12-01T15:54:13.7769345Z Version: 20261111.635
+2026-12-01T15:54:13.7769784Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T15:54:13.7770330Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T15:54:13.7770854Z Worker ID: {08b4d018-caa0-4b6d-84be-0b0e38971ac9}
+2026-12-01T15:54:13.7771350Z Region: us-west-2
+2026-12-01T15:54:13.7771741Z Cloud: AWS
+2026-12-01T15:54:13.7772118Z ##[endgroup]
+2026-12-01T15:54:13.7772974Z ##[group]Operating System
+2026-12-01T15:54:13.7773451Z Ubuntu
+2026-12-01T15:54:13.7773831Z 26.04.1
+2026-12-01T15:54:13.7774246Z LTS
+2026-12-01T15:54:13.7774613Z ##[endgroup]
+2026-12-01T15:54:13.7774995Z ##[group]Runner Image
+2026-12-01T15:54:13.7775434Z Image: ubuntu-26.04
+2026-12-01T15:54:13.7775824Z Version: 20261122.9.1
+2026-12-01T15:54:13.7776875Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-01T15:54:13.7777971Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-01T15:54:13.7778667Z ##[endgroup]
+2026-12-01T15:54:13.7779456Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T15:54:13.7781278Z Contents: read
+2026-12-01T15:54:13.7781675Z Metadata: read
+2026-12-01T15:54:13.7782044Z ##[endgroup]
+2026-12-01T15:54:13.7783496Z Secret source: Actions
+2026-12-01T15:54:13.7784117Z Cache mode: write
+2026-12-01T15:54:13.7784608Z Prepare workflow directory
+2026-12-01T15:54:13.8001421Z Prepare all required actions
+2026-12-01T15:54:13.8051054Z Getting action download info
+2026-12-01T15:54:14.2825174Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T15:54:15.6415779Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T15:54:15.7819797Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T15:54:16.0962953Z Complete job name: test
+2026-12-01T15:54:16.1718721Z ##[group]Run actions/checkout@v4
+2026-12-01T15:54:16.1719886Z with:
+2026-12-01T15:54:16.1720595Z   repository: raika-lls/sheker
+2026-12-01T15:54:16.1727455Z   token: ***
+2026-12-01T15:54:16.1728175Z   ssh-strict: true
+2026-12-01T15:54:16.1728906Z   ssh-user: git
+2026-12-01T15:54:16.1729659Z   persist-credentials: true
+2026-12-01T15:54:16.1730450Z   clean: true
+2026-12-01T15:54:16.1731174Z   sparse-checkout-cone-mode: true
+2026-12-01T15:54:16.1732044Z   fetch-depth: 1
+2026-12-01T15:54:16.1732751Z   fetch-tags: false
+2026-12-01T15:54:16.1733499Z   show-progress: true
+2026-12-01T15:54:16.1734300Z   lfs: false
+2026-12-01T15:54:16.1734972Z   submodules: false
+2026-12-01T15:54:16.1735731Z   set-safe-directory: true
+2026-12-01T15:54:16.1736727Z   allow-unsafe-pr-checkout: false
+2026-12-01T15:54:16.1737801Z ##[endgroup]
+2026-12-01T15:54:20.2433142Z Syncing repository: raika-lls/sheker
+2026-12-01T15:54:20.2434499Z ##[group]Getting Git version info
+2026-12-01T15:54:20.2435053Z Working directory is '/home/runner/work/sheker/sheker'
+2026-12-01T15:54:20.2435612Z [command]/usr/bin/git version
+2026-12-01T15:54:20.2437961Z git version 2.56.1
+2026-12-01T15:54:20.2450294Z ##[endgroup]
+2026-12-01T15:54:20.2459004Z Temporarily overriding HOME='/home/runner/work/_temp/173dc5d5-9dca-4882-8e66-a43fa707d79d' before making global git config changes
+2026-12-01T15:54:20.2459746Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T15:54:20.2462870Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sheker/sheker
+2026-12-01T15:54:20.2573248Z Deleting the contents of '/home/runner/work/sheker/sheker'
+2026-12-01T15:54:20.2581123Z ##[group]Initializing the repository
+2026-12-01T15:54:20.2584018Z [command]/usr/bin/git init /home/runner/work/sheker/sheker
+2026-12-01T15:54:20.3443348Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T15:54:20.3444043Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T15:54:20.3444589Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T15:54:20.3444976Z hint: call:
+2026-12-01T15:54:20.3445217Z hint:
+2026-12-01T15:54:20.3445567Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T15:54:20.3445878Z hint:
+2026-12-01T15:54:20.3446209Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T15:54:20.3446879Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T15:54:20.3447251Z hint:
+2026-12-01T15:54:20.3447524Z hint: 	git branch -m <name>
+2026-12-01T15:54:20.3447796Z hint:
+2026-12-01T15:54:20.3448141Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T15:54:20.3476258Z Initialized empty Git repository in /home/runner/work/sheker/sheker/.git/
+2026-12-01T15:54:20.3482403Z [command]/usr/bin/git remote add origin https://github.com/raika-lls/sheker
+2026-12-01T15:54:20.3554788Z ##[endgroup]
+2026-12-01T15:54:20.3555295Z ##[group]Disabling automatic garbage collection
+2026-12-01T15:54:20.3557675Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T15:54:20.3577324Z ##[endgroup]
+2026-12-01T15:54:20.3577902Z ##[group]Setting up auth
+2026-12-01T15:54:20.3581534Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T15:54:20.3601666Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T15:54:20.8029477Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T15:54:20.8056801Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T15:54:20.8215947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T15:54:20.8235688Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T15:54:20.8395634Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T15:54:20.8418369Z ##[endgroup]
+2026-12-01T15:54:20.8419062Z ##[group]Fetching the repository
+2026-12-01T15:54:20.8424329Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +82fe46bbc6ca2ae8337404fede4b517d92336794:refs/remotes/origin/codex/lab8
+2026-12-01T15:54:21.7283718Z From https://github.com/raika-lls/sheker
+2026-12-01T15:54:21.7284399Z  * [new ref]         82fe46bbc6ca2ae8337404fede4b517d92336794 -> origin/codex/lab8
+2026-12-01T15:54:21.7286260Z ##[endgroup]
+2026-12-01T15:54:21.7286995Z ##[group]Determining the checkout info
+2026-12-01T15:54:21.7288225Z ##[endgroup]
+2026-12-01T15:54:21.7292021Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T15:54:21.7357860Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T15:54:21.7367018Z ##[group]Checking out the ref
+2026-12-01T15:54:21.7370929Z [command]/usr/bin/git checkout --progress --force -B codex/lab8 refs/remotes/origin/codex/lab8
+2026-12-01T15:54:21.7577873Z Switched to a new branch 'codex/lab8'
+2026-12-01T15:54:21.7588113Z branch 'codex/lab8' set up to track 'origin/codex/lab8'.
+2026-12-01T15:54:21.7637914Z ##[endgroup]
+2026-12-01T15:54:21.7639445Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T15:54:21.7655513Z 82fe46bbc6ca2ae8337404fede4b517d92336794
+2026-12-01T15:54:21.7849232Z ##[group]Run actions/setup-python@v5
+2026-12-01T15:54:21.7849513Z with:
+2026-12-01T15:54:21.7849782Z   python-version: 3.14
+2026-12-01T15:54:21.7849992Z   cache: pip
+2026-12-01T15:54:21.7850199Z   check-latest: false
+2026-12-01T15:54:21.7852077Z   token: ***
+2026-12-01T15:54:21.7852523Z   update-environment: true
+2026-12-01T15:54:21.7852855Z   allow-prereleases: false
+2026-12-01T15:54:21.7853102Z   freethreaded: false
+2026-12-01T15:54:21.7853322Z ##[endgroup]
+2026-12-01T15:54:21.8856665Z ##[group]Installed versions
+2026-12-01T15:54:22.3712959Z (node:2378) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T15:54:22.3713547Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T15:54:22.3713921Z Successfully set up CPython (3.14.10)
+2026-12-01T15:54:22.3714400Z ##[endgroup]
+2026-12-01T15:54:22.6512820Z [command]/opt/hostedtoolcache/Python/3.14.10/x64/bin/pip cache dir
+2026-12-01T15:54:25.8294389Z /home/runner/.cache/pip
+2026-12-01T15:54:26.2324206Z pip cache is not found
+2026-12-01T15:54:26.2431983Z ##[group]Run pip install -r requirements.txt pytest==9.2.0 requests==2.34.2 bandit==1.9.4
+2026-12-01T15:54:26.2432563Z [36;1mpip install -r requirements.txt pytest==9.2.0 requests==2.34.2 bandit==1.9.4[0m
+2026-12-01T15:54:26.6113572Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:54:26.6113847Z env:
+2026-12-01T15:54:26.6114111Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6114523Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:26.6114885Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6115217Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6115576Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:26.6115895Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:26.6116337Z ##[endgroup]
+2026-12-01T15:54:28.7328598Z Collecting pytest==9.2.0
+2026-12-01T15:54:28.7761856Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-01T15:54:28.7992622Z Collecting requests==2.34.2
+2026-12-01T15:54:28.8113185Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-01T15:54:28.8283243Z Collecting bandit==1.9.4
+2026-12-01T15:54:28.8398818Z   Downloading bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+2026-12-01T15:54:28.8600778Z Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+2026-12-01T15:54:28.8715264Z   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-01T15:54:29.1024628Z Collecting waitress==3.0.2 (from -r requirements.txt (line 2))
+2026-12-01T15:54:29.1141838Z   Downloading waitress-3.0.2-py3-none-any.whl.metadata (5.8 kB)
+2026-12-01T15:54:29.1307212Z Collecting iniconfig>=2 (from pytest==9.2.0)
+2026-12-01T15:54:29.1425652Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-01T15:54:29.1593716Z Collecting packaging>=24 (from pytest==9.2.0)
+2026-12-01T15:54:29.1725044Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-01T15:54:29.1879183Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+2026-12-01T15:54:29.2000996Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-01T15:54:29.2189505Z Collecting pygments>=2.15 (from pytest==9.2.0)
+2026-12-01T15:54:29.2304598Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-01T15:54:29.3245649Z Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+2026-12-01T15:54:29.3360205Z   Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-01T15:54:29.3647271Z Collecting idna<4,>=2.5 (from requests==2.34.2)
+2026-12-01T15:54:29.3783168Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-01T15:54:29.3987107Z Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+2026-12-01T15:54:29.4113762Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-01T15:54:29.4304467Z Collecting certifi>=2023.5.7 (from requests==2.34.2)
+2026-12-01T15:54:29.4419481Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-01T15:54:29.4711336Z Collecting PyYAML>=5.3.1 (from bandit==1.9.4)
+2026-12-01T15:54:29.4828136Z   Downloading pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-01T15:54:29.5014900Z Collecting stevedore>=1.20.0 (from bandit==1.9.4)
+2026-12-01T15:54:29.5128895Z   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-01T15:54:29.5400639Z Collecting rich (from bandit==1.9.4)
+2026-12-01T15:54:29.5514576Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-01T15:54:29.5681734Z Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.5797886Z   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-01T15:54:29.5975236Z Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.6106921Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-01T15:54:29.6257712Z Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.6378862Z   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-01T15:54:29.6545925Z Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.6665753Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-01T15:54:29.7036009Z Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.7170669Z   Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-01T15:54:29.7353015Z Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+2026-12-01T15:54:29.7472145Z   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-01T15:54:29.7675459Z Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4)
+2026-12-01T15:54:29.7791526Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-01T15:54:29.7960052Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4)
+2026-12-01T15:54:29.8077482Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-01T15:54:29.8211805Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-01T15:54:29.8655919Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-01T15:54:29.8793238Z Downloading bandit-1.9.4-py3-none-any.whl (134 kB)
+2026-12-01T15:54:29.8927020Z Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-01T15:54:29.9055312Z Downloading waitress-3.0.2-py3-none-any.whl (56 kB)
+2026-12-01T15:54:29.9239664Z Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-01T15:54:29.9387620Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-01T15:54:29.9513260Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-01T15:54:29.9648580Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-01T15:54:29.9778309Z Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-01T15:54:29.9906381Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-01T15:54:30.0043376Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-01T15:54:30.0172684Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-01T15:54:30.0297522Z Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-01T15:54:30.0425125Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-01T15:54:30.0557168Z Downloading markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-01T15:54:30.0680058Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-01T15:54:30.0812721Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-01T15:54:30.1313487Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 73.2 MB/s  0:00:00
+2026-12-01T15:54:30.1428854Z Downloading pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (819 kB)
+2026-12-01T15:54:30.1476251Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 819.5/819.5 kB 163.7 MB/s  0:00:00
+2026-12-01T15:54:30.1587857Z Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+2026-12-01T15:54:30.1717561Z Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-01T15:54:30.1845495Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-12-01T15:54:30.1977838Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-12-01T15:54:30.2103033Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-01T15:54:30.6452431Z Installing collected packages: waitress, urllib3, stevedore, PyYAML, pygments, pluggy, packaging, mdurl, markupsafe, itsdangerous, iniconfig, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, pytest, markdown-it-py, jinja2, rich, Flask, bandit
+2026-12-01T15:54:32.3865392Z 
+2026-12-01T15:54:32.3882765Z Successfully installed Flask-3.1.3 PyYAML-6.0.4 bandit-1.9.4 blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 idna-3.20 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markdown-it-py-4.3.0 markupsafe-3.0.4 mdurl-0.1.2 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 requests-2.34.2 rich-15.0.0 stevedore-5.10.0 urllib3-2.8.0 waitress-3.0.2 werkzeug-3.1.9
+2026-12-01T15:54:32.4608886Z ##[group]Run mkdir -p reports/ci
+2026-12-01T15:54:32.4609202Z [36;1mmkdir -p reports/ci[0m
+2026-12-01T15:54:32.4609428Z [36;1mset -o pipefail[0m
+2026-12-01T15:54:32.4609779Z [36;1mpytest -v --junitxml=reports/ci/pytest.xml | tee reports/ci/pytest.txt[0m
+2026-12-01T15:54:32.4640617Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:54:32.4640868Z env:
+2026-12-01T15:54:32.4641139Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:32.4641551Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:32.4641897Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:32.4642227Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:32.4642546Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:32.4642875Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:32.4643175Z ##[endgroup]
+2026-12-01T15:54:33.8469219Z ============================= test session starts ==============================
+2026-12-01T15:54:33.8470102Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.14.10/x64/bin/python
+2026-12-01T15:54:33.8470722Z cachedir: .pytest_cache
+2026-12-01T15:54:33.8471128Z rootdir: /home/runner/work/sheker/sheker
+2026-12-01T15:54:33.8471556Z configfile: pytest.ini
+2026-12-01T15:54:33.8471851Z testpaths: tests
+2026-12-01T15:54:33.9560704Z collecting ... collected 59 items
+2026-12-01T15:54:33.9561005Z 
+2026-12-01T15:54:34.2183816Z tests/test_core.py::test_order_prices_are_recalculated FAILED            [  1%]
+2026-12-01T15:54:34.4380951Z tests/test_core.py::test_invalid_quantities[0] PASSED                    [  3%]
+2026-12-01T15:54:34.6584740Z tests/test_core.py::test_invalid_quantities[-1] PASSED                   [  5%]
+2026-12-01T15:54:34.8777648Z tests/test_core.py::test_invalid_quantities[101] PASSED                  [  6%]
+2026-12-01T15:54:35.0970652Z tests/test_core.py::test_invalid_quantities[1.5] PASSED                  [  8%]
+2026-12-01T15:54:35.3246385Z tests/test_core.py::test_invalid_quantities[2] PASSED                    [ 10%]
+2026-12-01T15:54:35.5445093Z tests/test_core.py::test_invalid_quantities[True] PASSED                 [ 11%]
+2026-12-01T15:54:35.7635409Z tests/test_core.py::test_invalid_quantities[None] PASSED                 [ 13%]
+2026-12-01T15:54:35.9877467Z tests/test_core.py::test_quantity_boundaries[1] FAILED                   [ 15%]
+2026-12-01T15:54:36.2107808Z tests/test_core.py::test_quantity_boundaries[100] FAILED                 [ 16%]
+2026-12-01T15:54:36.4298962Z tests/test_core.py::test_empty_and_invalid_payload[data0] PASSED         [ 18%]
+2026-12-01T15:54:36.6508799Z tests/test_core.py::test_empty_and_invalid_payload[data1] PASSED         [ 20%]
+2026-12-01T15:54:36.8701850Z tests/test_core.py::test_empty_and_invalid_payload[None] PASSED          [ 22%]
+2026-12-01T15:54:37.0893632Z tests/test_core.py::test_empty_and_invalid_payload[data3] PASSED         [ 23%]
+2026-12-01T15:54:37.3093099Z tests/test_core.py::test_empty_and_invalid_payload[data4] PASSED         [ 25%]
+2026-12-01T15:54:37.5329635Z tests/test_core.py::test_unknown_filling PASSED                          [ 27%]
+2026-12-01T15:54:37.7635656Z tests/test_core.py::test_duplicate_request_is_one_order PASSED           [ 28%]
+2026-12-01T15:54:37.9126992Z tests/test_core.py::test_database_crud_and_commit PASSED                 [ 30%]
+2026-12-01T15:54:38.0614911Z tests/test_core.py::test_transaction_rollback_not_null PASSED            [ 32%]
+2026-12-01T15:54:38.2879478Z tests/test_core.py::test_api_transaction_rolls_back_parent PASSED        [ 33%]
+2026-12-01T15:54:38.4360955Z tests/test_core.py::test_migration_is_repeatable PASSED                  [ 35%]
+2026-12-01T15:54:38.4367506Z tests/test_core.py::test_password_policy[-False] PASSED                  [ 37%]
+2026-12-01T15:54:38.4372366Z tests/test_core.py::test_password_policy[short1-False] PASSED            [ 38%]
+2026-12-01T15:54:38.4377404Z tests/test_core.py::test_password_policy[abcdefghij-False] PASSED        [ 40%]
+2026-12-01T15:54:38.4381731Z tests/test_core.py::test_password_policy[1234567890-False] PASSED        [ 42%]
+2026-12-01T15:54:38.4386254Z tests/test_core.py::test_password_policy[Abcdefgh12-True] PASSED         [ 44%]
+2026-12-01T15:54:38.4391219Z tests/test_core.py::test_password_policy[value5-False] PASSED            [ 45%]
+2026-12-01T15:54:38.6655760Z tests/test_core.py::test_payment_is_explicitly_demo PASSED               [ 47%]
+2026-12-01T15:54:38.8935333Z tests/test_core.py::test_profile_update PASSED                           [ 49%]
+2026-12-01T15:54:39.0450865Z tests/test_integration.py::test_http_get PASSED                          [ 50%]
+2026-12-01T15:54:42.2834601Z tests/test_integration.py::test_http_post_and_read FAILED                [ 52%]
+2026-12-01T15:54:43.5273670Z tests/test_integration.py::test_http_put PASSED                          [ 54%]
+2026-12-01T15:54:43.7658454Z tests/test_integration.py::test_http_delete PASSED                       [ 55%]
+2026-12-01T15:54:43.9950242Z tests/test_integration.py::test_http_bad_json PASSED                     [ 57%]
+2026-12-01T15:54:45.2272304Z tests/test_integration.py::test_http_missing_id PASSED                   [ 59%]
+2026-12-01T15:54:45.3797212Z tests/test_integration.py::test_http_no_auth PASSED                      [ 61%]
+2026-12-01T15:54:45.5438955Z tests/test_integration.py::test_http_public_pages_and_assets PASSED      [ 62%]
+2026-12-01T15:54:45.5880284Z tests/test_preservation.py::test_original_design_and_photos_preserved PASSED [ 64%]
+2026-12-01T15:54:45.7369585Z tests/test_security.py::test_empty_password_rejected PASSED              [ 66%]
+2026-12-01T15:54:45.9542025Z tests/test_security.py::test_wrong_login PASSED                          [ 67%]
+2026-12-01T15:54:46.1034999Z tests/test_security.py::test_unauthorized_api PASSED                     [ 69%]
+2026-12-01T15:54:46.3228849Z tests/test_security.py::test_malformed_json PASSED                       [ 71%]
+2026-12-01T15:54:46.5502757Z tests/test_security.py::test_user_cannot_administer PASSED               [ 72%]
+2026-12-01T15:54:46.8430405Z tests/test_security.py::test_other_user_cannot_read_order PASSED         [ 74%]
+2026-12-01T15:54:47.0684779Z tests/test_security.py::test_registration_cannot_assign_admin PASSED     [ 76%]
+2026-12-01T15:54:47.2156361Z tests/test_security.py::test_private_files_not_served[/sheker.db] PASSED [ 77%]
+2026-12-01T15:54:47.3632030Z tests/test_security.py::test_private_files_not_served[/app.py] PASSED    [ 79%]
+2026-12-01T15:54:47.5105386Z tests/test_security.py::test_private_files_not_served[/init_db.py] PASSED [ 81%]
+2026-12-01T15:54:47.6576638Z tests/test_security.py::test_private_files_not_served[/.git/config] PASSED [ 83%]
+2026-12-01T15:54:47.8059651Z tests/test_security.py::test_private_files_not_served[/instance/sheker.db] PASSED [ 84%]
+2026-12-01T15:54:47.9538675Z tests/test_security.py::test_private_files_not_served[/instance/.session-key] PASSED [ 86%]
+2026-12-01T15:54:48.1015478Z tests/test_security.py::test_private_files_not_served[/reports/private/admin.txt] PASSED [ 88%]
+2026-12-01T15:54:48.3202595Z tests/test_security.py::test_csrf_required PASSED                        [ 89%]
+2026-12-01T15:54:48.5407379Z tests/test_security.py::test_logout_revokes_session PASSED               [ 91%]
+2026-12-01T15:54:48.7610567Z tests/test_security.py::test_hashes_and_logs_do_not_expose_password PASSED [ 93%]
+2026-12-01T15:54:48.9821561Z tests/test_security.py::test_sql_injection_is_literal PASSED             [ 94%]
+2026-12-01T15:54:49.2772065Z tests/test_security.py::test_html_is_escaped_in_admin PASSED             [ 96%]
+2026-12-01T15:54:49.4255609Z tests/test_security.py::test_cookie_and_security_headers PASSED          [ 98%]
+2026-12-01T15:54:49.6073975Z tests/test_security.py::test_login_rate_limit PASSED                     [100%]
+2026-12-01T15:54:49.6074325Z 
+2026-12-01T15:54:49.6074495Z =================================== FAILURES ===================================
+2026-12-01T15:54:49.6075202Z ______________________ test_order_prices_are_recalculated ______________________
+2026-12-01T15:54:49.6075466Z 
+2026-12-01T15:54:49.6075648Z buyer = <FlaskClient <Flask 'app'>>
+2026-12-01T15:54:49.6076302Z payload = {'customer_name': 'Test Buyer', 'phone': '+70000000002', 'cake_code': 'bento', 'size_cm': 10, ...}
+2026-12-01T15:54:49.6076931Z app = <Flask 'app'>
+2026-12-01T15:54:49.6077111Z 
+2026-12-01T15:54:49.6077257Z     def test_order_prices_are_recalculated(buyer, payload, app):
+2026-12-01T15:54:49.6077671Z         r = buyer.post('/api/orders', headers=csrf(buyer), json=payload)
+2026-12-01T15:54:49.6078109Z >       assert r.status_code == 201 and r.json['total_price'] == 18300
+2026-12-01T15:54:49.6078432Z E       assert (201 == 201 and 18301 == 18300)
+2026-12-01T15:54:49.6078766Z E        +  where 201 = <WrapperTestResponse 50 bytes [201 CREATED]>.status_code
+2026-12-01T15:54:49.6079001Z 
+2026-12-01T15:54:49.6079094Z tests/test_core.py:10: AssertionError
+2026-12-01T15:54:49.6079430Z _________________________ test_quantity_boundaries[1] __________________________
+2026-12-01T15:54:49.6079666Z 
+2026-12-01T15:54:49.6079786Z buyer = <FlaskClient <Flask 'app'>>
+2026-12-01T15:54:49.6080157Z payload = {'customer_name': 'Test Buyer', 'phone': '+70000000002', 'cake_code': 'bento', 'size_cm': 10, ...}
+2026-12-01T15:54:49.6080514Z qty = 1
+2026-12-01T15:54:49.6080611Z 
+2026-12-01T15:54:49.6080735Z     @pytest.mark.parametrize('qty', [1, 100])
+2026-12-01T15:54:49.6081050Z     def test_quantity_boundaries(buyer, payload, qty):
+2026-12-01T15:54:49.6081355Z         payload['items'][0]['qty'] = qty
+2026-12-01T15:54:49.6081741Z >       assert buyer.post('/api/orders', headers=csrf(buyer), json=payload).json['total_price'] == 8900*qty+500
+2026-12-01T15:54:49.6082132Z E       assert 9401 == ((8900 * 1) + 500)
+2026-12-01T15:54:49.6082299Z 
+2026-12-01T15:54:49.6082412Z tests/test_core.py:26: AssertionError
+2026-12-01T15:54:49.6082730Z ________________________ test_quantity_boundaries[100] _________________________
+2026-12-01T15:54:49.6082946Z 
+2026-12-01T15:54:49.6083066Z buyer = <FlaskClient <Flask 'app'>>
+2026-12-01T15:54:49.6083423Z payload = {'customer_name': 'Test Buyer', 'phone': '+70000000002', 'cake_code': 'bento', 'size_cm': 10, ...}
+2026-12-01T15:54:49.6083783Z qty = 100
+2026-12-01T15:54:49.6083905Z 
+2026-12-01T15:54:49.6084010Z     @pytest.mark.parametrize('qty', [1, 100])
+2026-12-01T15:54:49.6084310Z     def test_quantity_boundaries(buyer, payload, qty):
+2026-12-01T15:54:49.6084635Z         payload['items'][0]['qty'] = qty
+2026-12-01T15:54:49.6085009Z >       assert buyer.post('/api/orders', headers=csrf(buyer), json=payload).json['total_price'] == 8900*qty+500
+2026-12-01T15:54:49.6085400Z E       assert 890501 == ((8900 * 100) + 500)
+2026-12-01T15:54:49.6085544Z 
+2026-12-01T15:54:49.6085666Z tests/test_core.py:26: AssertionError
+2026-12-01T15:54:49.6086061Z ___________________________ test_http_post_and_read ____________________________
+2026-12-01T15:54:49.6086322Z 
+2026-12-01T15:54:49.6086741Z live_server = 'http://127.0.0.1:46273'
+2026-12-01T15:54:49.6087149Z payload = {'customer_name': 'Test Buyer', 'phone': '+70000000002', 'cake_code': 'bento', 'size_cm': 10, ...}
+2026-12-01T15:54:49.6087410Z 
+2026-12-01T15:54:49.6087547Z     def test_http_post_and_read(live_server, payload):
+2026-12-01T15:54:49.6087837Z         with session_for(live_server) as s:
+2026-12-01T15:54:49.6088173Z             r = s.post(live_server+'/api/orders', json=payload, timeout=10)
+2026-12-01T15:54:49.6088477Z             assert r.status_code == 201
+2026-12-01T15:54:49.6088795Z             saved = s.get(live_server+'/api/orders/'+str(r.json()['order_id']), timeout=10)
+2026-12-01T15:54:49.6089219Z >           assert saved.status_code == 200 and saved.json()['total_price'] == 18300
+2026-12-01T15:54:49.6089585Z E           assert (200 == 200 and 18301 == 18300)
+2026-12-01T15:54:49.6089897Z E            +  where 200 = <Response [200]>.status_code
+2026-12-01T15:54:49.6090056Z 
+2026-12-01T15:54:49.6090188Z tests/test_integration.py:30: AssertionError
+2026-12-01T15:54:49.6090592Z -- generated xml file: /home/runner/work/sheker/sheker/reports/ci/pytest.xml ---
+2026-12-01T15:54:49.6090992Z =========================== short test summary info ============================
+2026-12-01T15:54:49.6091434Z FAILED tests/test_core.py::test_order_prices_are_recalculated - assert (201 == 201 and 18301 == 18300)
+2026-12-01T15:54:49.6092240Z  +  where 201 = <WrapperTestResponse 50 bytes [201 CREATED]>.status_code
+2026-12-01T15:54:49.6092695Z FAILED tests/test_core.py::test_quantity_boundaries[1] - assert 9401 == ((8900 * 1) + 500)
+2026-12-01T15:54:49.6093133Z FAILED tests/test_core.py::test_quantity_boundaries[100] - assert 890501 == ((8900 * 100) + 500)
+2026-12-01T15:54:49.6093658Z FAILED tests/test_integration.py::test_http_post_and_read - assert (200 == 200 and 18301 == 18300)
+2026-12-01T15:54:49.6094026Z  +  where 200 = <Response [200]>.status_code
+2026-12-01T15:54:49.6094334Z ======================== 4 failed, 55 passed in 15.74s =========================
+2026-12-01T15:54:49.6628987Z ##[error]Process completed with exit code 1.
+2026-12-01T15:54:49.6666876Z ##[group]Run bandit app.py manage.py -f json -o reports/ci/bandit.json
+2026-12-01T15:54:49.6667431Z [36;1mbandit app.py manage.py -f json -o reports/ci/bandit.json[0m
+2026-12-01T15:54:49.6696848Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:54:49.6697112Z env:
+2026-12-01T15:54:49.6697379Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6697753Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:49.6698136Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6698454Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6698830Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.6699161Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:49.6699467Z ##[endgroup]
+2026-12-01T15:54:49.7681108Z [main]	INFO	profile include tests: None
+2026-12-01T15:54:49.7681660Z [main]	INFO	profile exclude tests: None
+2026-12-01T15:54:49.7682126Z [main]	INFO	cli include tests: None
+2026-12-01T15:54:49.7682541Z [main]	INFO	cli exclude tests: None
+2026-12-01T15:54:49.8048624Z [json]	INFO	JSON output written to file: reports/ci/bandit.json
+2026-12-01T15:54:49.8371857Z ##[group]Run actions/upload-artifact@v4
+2026-12-01T15:54:49.8372274Z with:
+2026-12-01T15:54:49.8372558Z   name: sheker-quality-results
+2026-12-01T15:54:49.8372953Z   path: reports/ci/
+2026-12-01T15:54:49.8373237Z   if-no-files-found: warn
+2026-12-01T15:54:49.8373532Z   compression-level: 6
+2026-12-01T15:54:49.8373843Z   overwrite: false
+2026-12-01T15:54:49.8374114Z   include-hidden-files: false
+2026-12-01T15:54:49.8374421Z env:
+2026-12-01T15:54:49.8374778Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8375281Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-01T15:54:49.8376093Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8376949Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8377437Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-01T15:54:49.8377904Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-01T15:54:49.8378377Z ##[endgroup]
+2026-12-01T15:54:49.9525170Z (node:2485) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T15:54:49.9525886Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T15:54:49.9607195Z With the provided path, there will be 3 files uploaded
+2026-12-01T15:54:49.9607758Z Artifact name is valid!
+2026-12-01T15:54:49.9607982Z Root directory input is valid!
+2026-12-01T15:54:50.3655790Z Beginning upload of artifact content to blob storage
+2026-12-01T15:54:50.4612937Z (node:2485) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T15:54:50.7917207Z Uploaded bytes 4226
+2026-12-01T15:54:50.8800441Z Finished uploading artifact content to blob storage!
+2026-12-01T15:54:50.8800992Z SHA256 digest of uploaded artifact zip is 1091b57b03938e83423f9cdd1f8d8971707315c0dc1da4e01edb73aac7122232
+2026-12-01T15:54:50.8801663Z Finalizing artifact upload
+2026-12-01T15:54:51.3212916Z Artifact sheker-quality-results.zip successfully finalized. Artifact ID 15507867258
+2026-12-01T15:54:51.3214553Z Artifact sheker-quality-results has been successfully uploaded! Final size is 4226 bytes. Artifact ID is 15507867258
+2026-12-01T15:54:51.3216842Z Artifact download URL: https://github.com/raika-lls/sheker/actions/runs/46684663020/artifacts/15507867258
+2026-12-01T15:54:51.3344568Z Post job cleanup.
+2026-12-01T15:54:51.3987476Z [command]/usr/bin/git version
+2026-12-01T15:54:51.4019837Z git version 2.56.1
+2026-12-01T15:54:51.4049006Z Temporarily overriding HOME='/home/runner/work/_temp/1552ce4a-3a59-4f30-846d-97332a290dd3' before making global git config changes
+2026-12-01T15:54:51.4049715Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T15:54:51.4053326Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sheker/sheker
+2026-12-01T15:54:51.4084643Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T15:54:51.4107323Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T15:54:51.4295588Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T15:54:51.4310116Z http.https://github.com/.extraheader
+2026-12-01T15:54:51.4316943Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T15:54:51.4354910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T15:54:51.4553399Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T15:54:51.4575889Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T15:54:51.4844142Z Cleaning up orphan processes
+2026-12-01T15:54:51.5084741Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
