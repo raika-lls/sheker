@@ -38,6 +38,8 @@
 .admin-button:hover,
 .sort-header:hover{ background:#523b2f; transform:translateY(-1px); }
 .admin-button.secondary{ background:#a7836e; }
+.admin-button.export{ background:#58745d; }
+.admin-button.export:hover{ background:#3e5944; }
 .admin-button.danger{ background:#8b4d46; }
 .sort-header{ padding:4px 7px; background:transparent; color:#fff; }
 .sort-header:hover{ background:rgba(255,255,255,.16); transform:none; }

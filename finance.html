@@ -94,8 +94,18 @@
         <option value="status">По статусу</option>
       </select>
     </label>
+    <label for="orderStatusFilter">Фильтр статуса:
+      <select id="orderStatusFilter">
+        <option value="all">Все статусы</option>
+        <option value="new">Новый</option>
+        <option value="preparing">Готовится</option>
+        <option value="ready">Готов</option>
+        <option value="cancelled">Отменён</option>
+      </select>
+    </label>
     <button class="admin-button secondary" id="orderDirection" type="button" aria-label="Изменить направление сортировки">↓ По убыванию</button>
     <button class="admin-button secondary" id="orderReset" type="button">Сбросить</button>
+    <button class="admin-button export" id="orderExport" type="button">Скачать Excel</button>
   </div>
 
   <table id="ordersTable">

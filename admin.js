@@ -6,11 +6,13 @@ document.getElementById('adminLogout').onclick = async () => {
 const orderTable = document.getElementById('ordersTable');
 const searchInput = document.getElementById('orderSearch');
 const sortSelect = document.getElementById('orderSort');
+const statusFilter = document.getElementById('orderStatusFilter');
 const directionButton = document.getElementById('orderDirection');
 const resetButton = document.getElementById('orderReset');
+const exportButton = document.getElementById('orderExport');
 let sortDescending = true;
 
-if (orderTable && searchInput && sortSelect) {
+if (orderTable && searchInput && sortSelect && statusFilter) {
   const rows = () => Array.from(orderTable.querySelectorAll('tr[data-order-row]'));
 
   const applyOrderView = () => {
@@ -26,7 +28,9 @@ if (orderTable && searchInput && sortSelect) {
         row.cells[2]?.textContent,
         row.cells[3]?.textContent
       ].join(' ').toLocaleLowerCase();
-      return !query || text.includes(query);
+      const matchesSearch = !query || text.includes(query);
+      const matchesStatus = statusFilter.value === 'all' || row.dataset.orderStatus === statusFilter.value;
+      return matchesSearch && matchesStatus;
     });
 
     const value = row => {
@@ -49,12 +53,30 @@ if (orderTable && searchInput && sortSelect) {
 
   searchInput.addEventListener('input', applyOrderView);
   sortSelect.addEventListener('change', applyOrderView);
+  statusFilter.addEventListener('change', applyOrderView);
   directionButton.addEventListener('click', () => { sortDescending = !sortDescending; applyOrderView(); });
   resetButton.addEventListener('click', () => {
     searchInput.value = '';
     sortSelect.value = 'id';
+    statusFilter.value = 'all';
     sortDescending = true;
     applyOrderView();
+  });
+  exportButton?.addEventListener('click', () => {
+    const headers = ['ID', 'Имя', 'Телефон', 'Торт', 'Размер', 'Сумма', 'Дата', 'Статус'];
+    const rowsForExport = rows().filter(row => !row.hidden);
+    const escape = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const htmlRows = rowsForExport.map(row => {
+      const values = [row.cells[0]?.textContent.trim(), row.cells[1]?.textContent.trim(), row.cells[2]?.textContent.trim(), row.cells[3]?.textContent.trim(), row.cells[4]?.textContent.trim(), row.cells[5]?.textContent.trim(), row.cells[6]?.textContent.trim(), row.dataset.orderStatus];
+      return '<tr>' + values.map(value => '<td>' + escape(value) + '</td>').join('') + '</tr>';
+    }).join('');
+    const table = '<table><thead><tr>' + headers.map(header => '<th>' + escape(header) + '</th>').join('') + '</tr></thead><tbody>' + htmlRows + '</tbody></table>';
+    const blob = new Blob(['\ufeff', '<html><meta charset="utf-8"><body>', table, '</body></html>'], {type: 'application/vnd.ms-excel;charset=utf-8'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'sheker-orders.xls';
+    link.click();
+    URL.revokeObjectURL(link.href);
   });
   document.querySelectorAll('[data-sort-key]').forEach(button => {
     button.addEventListener('click', () => {
