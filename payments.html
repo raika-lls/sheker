@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Оплаты и чеки — Шекер</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <h1>Оплаты и чеки</h1>
+  <p><a href="/finance">← Финансовая информация</a> · <a href="/">На сайт</a> · <button id="adminLogout">Выйти</button></p>
+  <div class="notice">Учебный режим: банковские деньги не списываются. Подтверждение фиксирует оплату в базе, а отправка письма работает после настройки SMTP.</div>
+  <table class="payments-table">
+    <thead><tr><th>ID</th><th>Клиент</th><th>Email</th><th>Сумма</th><th>Способ</th><th>Статус оплаты</th><th>Чек</th></tr></thead>
+    <tbody>
+      {% for order in payments %}
+      <tr data-payment-row data-payment-status="{{ order.payment_status }}">
+        <td>{{ order.id }}</td><td>{{ order.customer_name }}</td><td>{{ order.receipt_email or order.user_email or '—' }}</td>
+        <td>{{ order.total_price }} тг</td><td>{{ order.payment_method or '—' }}</td>
+        <td><span class="payment-status {{ order.payment_status }}">{{ 'Оплачено' if order.payment_status == 'paid' else 'Ожидает' }}</span></td>
+        <td class="payment-actions">
+          {% if order.payment_status != 'paid' %}<button class="admin-button" data-confirm-payment="{{ order.id }}">Подтвердить</button>{% endif %}
+          <button class="admin-button secondary" data-download-receipt="{{ order.id }}">Скачать чек</button>
+          <button class="admin-button export" data-email-receipt="{{ order.id }}">Отправить email</button>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="7">Оплат пока нет.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+<script src="profile.js"></script><script src="admin.js"></script>
+<script>
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-confirm-payment],[data-download-receipt],[data-email-receipt]');
+  if (!button) return;
+  const id = button.dataset.confirmPayment || button.dataset.downloadReceipt || button.dataset.emailReceipt;
+  button.disabled = true;
+  try {
+    if (button.dataset.confirmPayment) {
+      await ShekerAPI.request('/api/orders/' + id + '/payment/confirm', 'POST', {});
+      location.reload();
+    } else if (button.dataset.downloadReceipt) {
+      const response = await fetch('/api/orders/' + id + '/receipt', {credentials: 'same-origin'});
+      if (!response.ok) throw new Error('Не удалось скачать чек');
+      const blob = await response.blob(); const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob); link.download = 'sheker-receipt-' + id + '.txt'; link.click(); URL.revokeObjectURL(link.href);
+      button.disabled = false;
+    } else {
+      const email = prompt('Email клиента для отправки чека:');
+      if (!email) { button.disabled = false; return; }
+      const result = await ShekerAPI.request('/api/orders/' + id + '/receipt/email', 'POST', {email});
+      alert(result.message || ('Чек отправлен на ' + email)); button.disabled = false;
+    }
+  } catch (error) { alert(error.message); button.disabled = false; }
+});
+</script>
+</body>
+</html>

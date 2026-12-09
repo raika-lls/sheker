@@ -3,14 +3,17 @@ import os
 import re
 import secrets
 import shutil
+import smtplib
 import sqlite3
 import time
 from collections import defaultdict, deque
 from datetime import timedelta
+from email.message import EmailMessage
 from functools import wraps
+from io import BytesIO
 from pathlib import Path
 from threading import Lock
-from flask import Flask, abort, g, jsonify, redirect, render_template, request, send_from_directory, session
+from flask import Flask, Response, abort, g, jsonify, redirect, render_template, request, send_from_directory, session
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -54,7 +57,9 @@ def initialize_database(path):
         ''')
         columns = {r['name'] for r in conn.execute('PRAGMA table_info(orders)')}
         additions = {'total_price': 'INTEGER NOT NULL DEFAULT 0', 'user_id': 'INTEGER REFERENCES users(id)',
-                     'status': "TEXT NOT NULL DEFAULT 'new'", 'payment_method': 'TEXT', 'request_key': 'TEXT'}
+                     'status': "TEXT NOT NULL DEFAULT 'new'", 'payment_method': 'TEXT', 'request_key': 'TEXT',
+                     'payment_status': "TEXT NOT NULL DEFAULT 'pending'", 'paid_at': 'TIMESTAMP',
+                     'receipt_sent_at': 'TIMESTAMP', 'receipt_email': 'TEXT'}
         for name, declaration in additions.items():
             if name not in columns:
                 conn.execute(f'ALTER TABLE orders ADD COLUMN {name} {declaration}')
@@ -375,9 +380,75 @@ def create_app(config=None):
         if method not in ('Kaspi', 'Halyk Bank', 'Freedom Bank', 'Eurasian Bank'):
             abort(400, description='Выберите способ оплаты')
         with db():
-            db().execute('UPDATE orders SET payment_method=? WHERE id=?', (method, order_id))
+            db().execute("UPDATE orders SET payment_method=?, payment_status='pending' WHERE id=?", (method, order_id))
         return jsonify(success=True, mode='demo', charged=False,
                        message='Учебная оплата: деньги не списываются', total_price=order['total_price'])
+
+    def payment_order(order_id):
+        row = db().execute('''SELECT orders.*, users.email AS user_email
+                              FROM orders LEFT JOIN users ON users.id=orders.user_id
+                              WHERE orders.id=?''', (order_id,)).fetchone()
+        if row is None:
+            abort(404, description='Заказ не найден')
+        return row
+
+    def receipt_text(order):
+        paid = order['paid_at'] or 'не подтверждена'
+        return (f'ЧЕК «Шекер»\nЗаказ №{order["id"]}\n'
+                f'Клиент: {order["customer_name"]}\nТелефон: {order["phone"]}\n'
+                f'Торт: {order["cake_code"]}, размер: {order["size_cm"]} см\n'
+                f'Сумма: {order["total_price"]} тг\nСпособ оплаты: {order["payment_method"] or "не выбран"}\n'
+                f'Статус оплаты: {order["payment_status"]}\nДата подтверждения: {paid}\n')
+
+    @app.post('/api/orders/<int:order_id>/payment/confirm')
+    @require_user(admin=True)
+    def payment_confirm(order_id):
+        order = payment_order(order_id)
+        if order['payment_status'] == 'paid':
+            return jsonify(success=True, payment_status='paid', already_confirmed=True)
+        with db():
+            db().execute("UPDATE orders SET payment_status='paid', paid_at=CURRENT_TIMESTAMP WHERE id=?", (order_id,))
+        return jsonify(success=True, payment_status='paid', mode='demo',
+                       message='Оплата подтверждена в учебном режиме')
+
+    @app.get('/api/orders/<int:order_id>/receipt')
+    @require_user(admin=True)
+    def receipt_download(order_id):
+        order = payment_order(order_id)
+        response = Response(receipt_text(order), mimetype='text/plain; charset=utf-8')
+        response.headers['Content-Disposition'] = f'attachment; filename=sheker-receipt-{order_id}.txt'
+        return response
+
+    @app.post('/api/orders/<int:order_id>/receipt/email')
+    @require_user(admin=True)
+    def receipt_email(order_id):
+        order = payment_order(order_id)
+        recipient = (body().get('email') or order['receipt_email'] or order['user_email'] or '').strip()
+        if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', recipient):
+            abort(400, description='Укажите корректный email клиента')
+        host = os.getenv('SMTP_HOST', '').strip()
+        user = os.getenv('SMTP_USER', '').strip()
+        password = os.getenv('SMTP_PASSWORD', '')
+        sender = os.getenv('SMTP_FROM', user).strip()
+        if not host or not sender:
+            return jsonify(success=False, sent=False, mode='demo',
+                           message='SMTP не настроен. Чек можно скачать вручную.'), 503
+        msg = EmailMessage()
+        msg['Subject'] = f'Чек по заказу №{order_id} — Шекер'
+        msg['From'] = sender
+        msg['To'] = recipient
+        msg.set_content(receipt_text(order))
+        port = int(os.getenv('SMTP_PORT', '587'))
+        with smtplib.SMTP(host, port, timeout=15) as smtp:
+            if os.getenv('SMTP_TLS', '1') != '0':
+                smtp.starttls()
+            if user and password:
+                smtp.login(user, password)
+            smtp.send_message(msg)
+        with db():
+            db().execute("UPDATE orders SET receipt_email=?, receipt_sent_at=CURRENT_TIMESTAMP WHERE id=?",
+                         (recipient, order_id))
+        return jsonify(success=True, sent=True, email=recipient)
 
     @app.get('/admin')
     @app.get('/finance')
@@ -388,7 +459,17 @@ def create_app(config=None):
         expense = db().execute('SELECT COALESCE(SUM(amount),0) FROM expenses').fetchone()[0]
         return render_template('finance.html', total_income=income, total_expense=expense, profit=income-expense,
                                orders=db().execute('SELECT * FROM orders ORDER BY id DESC LIMIT 200').fetchall(),
-                               expenses=db().execute('SELECT * FROM expenses ORDER BY id DESC').fetchall())
+                               expenses=db().execute('SELECT * FROM expenses ORDER BY id DESC').fetchall(),
+                               active_tab=request.args.get('tab', 'finance'))
+
+    @app.get('/payments')
+    @app.get('/payments.html')
+    @require_user(admin=True)
+    def payments_page():
+        return render_template('payments.html', payments=db().execute('''
+            SELECT orders.*, users.email AS user_email
+            FROM orders LEFT JOIN users ON users.id=orders.user_id
+            ORDER BY orders.id DESC LIMIT 200''').fetchall())
 
     @app.get('/orders.html')
     @require_user(admin=True)

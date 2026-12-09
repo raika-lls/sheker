@@ -61,6 +61,10 @@
 
   <h1>Финансовая информация</h1>
   <p><a href="/">← На сайт</a> · <button id="adminLogout">Выйти</button></p>
+  <nav class="admin-tabs" aria-label="Разделы администратора">
+    <a class="admin-tab {% if active_tab != 'payments' %}active{% endif %}" href="/finance">Финансы</a>
+    <a class="admin-tab {% if active_tab == 'payments' %}active{% endif %}" href="/payments">Оплаты и чеки</a>
+  </nav>
   <p>Учебный режим: сумма заказов не подтверждает банковское поступление. Показаны последние 200 заказов.</p>
 
   <div class="cards">
