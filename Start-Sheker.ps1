@@ -18,5 +18,6 @@ if ($dependencyStatus -ne 0) {
 }
 & $venvPython -m scripts.bootstrap
 if ($LASTEXITCODE -ne 0) { throw 'Database initialization failed.' }
+Start-Process -FilePath 'notepad.exe' -ArgumentList (Join-Path $PSScriptRoot 'instance\admin-access.txt')
 Start-Process 'http://127.0.0.1:5000/'
 & $venvPython app.py
